@@ -1,8 +1,12 @@
 # RICARDO-BENCH
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25842883.svg)](https://doi.org/10.5281/zenodo.25842883)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25842882.svg)](https://doi.org/10.5281/zenodo.25842882)
+
 > "The only benchmark I trust."
 
 Interactive Dashboard: https://rpinho.github.io/ricardo-bench/
+Zenodo Archive: https://doi.org/10.5281/zenodo.25842883 (Concept DOI: https://doi.org/10.5281/zenodo.25842882)
 
 Unified **6 Equal Areas + 20-Benchmark Statcast** AI evaluation suite across **63 models** (**30 Official**, **33 Provisional**) and **69 subtracks**, with a zero-build static web explorer, lossless 256-color FIFA-style model cards, and a Price vs. Reasoning-Effort Pareto Frontier.
 
