@@ -1,0 +1,119 @@
+{
+  "schema": "rstack-media-provenance-v1",
+  "project": "ricardo-bench-launch-trailer-v27",
+  "ai_broll": false,
+  "ai_broll_used": false,
+  "outputs_planned": [
+    {
+      "path": "ricardo_bench_trailer_v27_16x9.mp4",
+      "width": 1920,
+      "height": 1080,
+      "watermark": "bottom right"
+    },
+    {
+      "path": "ricardo_bench_trailer_v27_9x16.mp4",
+      "width": 1080,
+      "height": 1920,
+      "watermark": "top right"
+    }
+  ],
+  "fps": 30,
+  "frames_per_video": 2035,
+  "voice_duration_s": 67.837583,
+  "video_duration_s": 67.84,
+  "cues_centiseconds": [
+    0,
+    135,
+    470,
+    820,
+    1355,
+    2340,
+    3100,
+    4405,
+    4760,
+    5160,
+    5775,
+    6240
+  ],
+  "watermark": "@rpinho_sci",
+  "matrix_generated_at_utc": "2026-12-31T04:57:17Z",
+  "n_models": 63,
+  "n_official": 29,
+  "n_tests": 20,
+  "spokes": [
+    "CODE",
+    "SCIENCE",
+    "COITAL",
+    "PHYSICS",
+    "HONESTY",
+    "EQ"
+  ],
+  "sources": [
+    {
+      "type": "tts_narration",
+      "path": "vo_charon_v27_final.wav",
+      "sha256": "ba0a2600a939cce09f623e8599f5804fec453a053ceaeb4590b4414b0afc658f",
+      "description": "Plain deadpan Charon v27 narration (67.84s, atempo=1.15, loudnorm, 2.90s ending hold), zero --style override, synced to 63-model / 56-Lover-EQ live matrix."
+    },
+    {
+      "type": "narration_script",
+      "path": "vo_script_v27.txt",
+      "sha256": "4ff8f2e9a7a31d14bdf56b7e0ebd2a4d870c494b7248c2f789532d0473cd18ba",
+      "description": "v27 canonical VO script (63 models, #1 of 56 models on romantic EQ, verbatim Astra Turn 2 quote)."
+    },
+    {
+      "type": "real_benchmark_wireframe_clip",
+      "path": "../../coital_arena_benchmark_1223/video_render/coital_arena_16x9.mp4",
+      "sha256": "59673d23c65937f15b53f6c6bf1cce317a0f4e61aac5f1d53b1511720baa8956",
+      "description": "Coital-Bench opening (with ARCHIVAL CLIP pill) and #1 Claude Opus 5.6 arena replay."
+    },
+    {
+      "type": "real_benchmark_wireframe_clip",
+      "path": "../../coital_arena_benchmark_1223/video_render/coital_arena_native_9x16.mp4",
+      "sha256": "d0112e3f80b5053a6dde6e75c1bb4ed0332c781b604435bef0bc2eb25149be3f",
+      "description": "Native 1080x1920 opening frame for portrait (with ARCHIVAL CLIP pill)."
+    },
+    {
+      "type": "real_benchmark_wireframe_clip",
+      "path": "../../fireworks_bench/outputs/fireworks_bench_v3_wireframe_16x9.mp4",
+      "sha256": "5ca5e297e35a79bbf488f5f37b119ad7c1133ddf01109e1e45d3803d6fefd492",
+      "description": "Sanitized backyard mortar-drift wireframe clip (labeled BENCHMARK CLIP: FIREWORKS-BENCH)."
+    },
+    {
+      "type": "real_benchmark_wireframe_clip",
+      "path": "../../model_olympics/outputs/model_olympics_v6_closed_16x9.mp4",
+      "sha256": "600b4d7a2339cedd298974ae60dece0f9e1065958d3a477f792fff9fe62c83f0",
+      "description": "Sanitized diving wireframe clip (labeled BENCHMARK CLIP: MODEL OLYMPICS)."
+    },
+    {
+      "type": "owner_mascot_photo",
+      "path": "../site/ricardobench_mascot.jpg",
+      "sha256": "b4634f0a20492c0f219fa92306530717ef80a8e761ce239da8d068e020f97e74",
+      "description": "Hero and weight controls."
+    },
+    {
+      "type": "benchmark_data",
+      "path": "../site/master_matrix_v4.json",
+      "sha256": "ec55b531ff1635c365e07db7deda99360c166786fdd4c9e32c7f1fbeba1a1d76",
+      "description": "29 Official / 34 Provisional live matrix (63 models, half-up rounded spokes)."
+    },
+    {
+      "type": "lab_brands",
+      "path": "~/dev/ai-research-tools/config/lab_brands.json",
+      "sha256": "6b7aaed0124c95d0cb5e565f152f32d8087c856a1ecb183e82d50f2c10ffa610",
+      "description": "Lab icon identifiers and colors."
+    },
+    {
+      "type": "creative_brief",
+      "path": "script.md",
+      "sha256": "56aa5fcbd75d68c68f77c910ebf5adc205b986582d34207647fdad571966637a",
+      "description": "v27 canonical brief and spoken script (63 models, 29 Official, COITAL spoke, #1 of 56 Lover EQ)."
+    },
+    {
+      "type": "programmatic_vector_chart",
+      "path": "build_trailers_v27.py",
+      "sha256": "6678238e66b91e80f326544a4596411396055d91fc6054579236262fd24fc5c4",
+      "description": "v27 programmatic Pillow + FFmpeg renderer synced to vo_charon_v27_final.wav."
+    }
+  ]
+}
