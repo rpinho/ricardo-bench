@@ -1215,7 +1215,33 @@ def build() -> None:
       width: min(560px, 95vw); height: 100%; overflow: auto;
       background: var(--surface); border-left: 1px solid var(--line);
       padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
+      touch-action: pan-y;
     }}
+    .drawer-nav {{
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; background: var(--raised); border: 1px solid var(--line);
+      border-radius: 9px;
+    }}
+    .drawer-nav-btn {{
+      padding: 4px 10px; font-size: 12px; font-weight: 700; min-height: 30px;
+    }}
+    .drawer-nav-meta {{
+      font-size: 11.5px; color: var(--muted); text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }}
+    .drawer-nav-meta b {{ color: var(--ink); }}
+    .swipe-hint {{ color: var(--muted); opacity: .85; }}
+    @keyframes drawerSlideNext {{
+      from {{ opacity: .55; transform: translateX(18px); }}
+      to {{ opacity: 1; transform: translateX(0); }}
+    }}
+    @keyframes drawerSlidePrev {{
+      from {{ opacity: .55; transform: translateX(-18px); }}
+      to {{ opacity: 1; transform: translateX(0); }}
+    }}
+    .drawer.slide-next > * {{ animation: drawerSlideNext .16s ease-out; }}
+    .drawer.slide-prev > * {{ animation: drawerSlidePrev .16s ease-out; }}
+    body.no-motion .drawer.slide-next > *, body.no-motion .drawer.slide-prev > * {{ animation: none; }}
     .radar-wrap {{
       flex: none; width: 290px; height: 264px; max-width: 100%; margin: 0 auto;
     }}
@@ -2742,12 +2768,36 @@ function drawRadarSvg(r) {{
     <div class="note" style="text-align:center;margin-top:-8px">Dashed polygon: official median${{allPresent ? "" : " · Missing areas left open (never zero)"}}</div>`;
 }}
 
-function openProfile(modelName, returnEl, pushHash = true) {{
+function getNavigableModels() {{
+  const sel = state.tab === "models" ? "#dirBody tr[data-model]" : "#lbBody tr[data-model]";
+  let list = [...document.querySelectorAll(sel)].map(tr => tr.dataset.model).filter(Boolean);
+  if (!list.length) list = [...document.querySelectorAll("#lbBody tr[data-model]")].map(tr => tr.dataset.model).filter(Boolean);
+  if (!list.length) list = ROWS.map(r => r.model);
+  if (state.openModel && !list.includes(state.openModel)) {{
+    list = ROWS.map(r => r.model);
+  }}
+  return list;
+}}
+
+function navigateProfile(delta) {{
+  if (!state.openModel) return;
+  const list = getNavigableModels();
+  if (list.length < 2) return;
+  const idx = list.indexOf(state.openModel);
+  if (idx < 0) return;
+  const nextIdx = (idx + delta + list.length) % list.length;
+  openProfile(list[nextIdx], null, true, delta);
+}}
+
+function openProfile(modelName, returnEl, pushHash = true, navDir = 0) {{
   $("#tip").style.display = "none";
   const r = ROWS.find(x => x.model === modelName);
   if (!r) return;
   state.openModel = modelName;
   if (pushHash) syncUrlHash();
+  const navList = getNavigableModels();
+  const navIdx = navList.indexOf(modelName);
+  const navPos = navIdx >= 0 ? `${{navIdx + 1}}/${{navList.length}}` : "";
   const wMap = normWeights();
   const activeSc = weightedScore(r, wMap);
   const customNote = !isEqualWeights() && activeSc != null
@@ -2826,6 +2876,11 @@ function openProfile(modelName, returnEl, pushHash = true) {{
       </div>
       <button class="btn" id="closeDrawer" type="button">Close</button>
     </div>
+    ${{navList.length > 1 ? `<div class="drawer-nav" aria-label="Switch model">
+      <button class="btn drawer-nav-btn" id="drawerPrev" type="button" aria-label="Previous model">‹ Prev</button>
+      <span class="drawer-nav-meta"><b>${{navPos}}</b> <span class="swipe-hint">· Swipe ‹ ›</span></span>
+      <button class="btn drawer-nav-btn" id="drawerNext" type="button" aria-label="Next model">Next ›</button>
+    </div>` : ""}}
     <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
       <span style="font:800 38px/1 var(--serif);color:${{scoreCol(r.ovr)}}">${{r.ovr != null ? r.ovr.toFixed(1) : "--"}}</span>
       <span class="note">Overall (0-99) · ${{r.benches_present}}/${{r.benches_total}} tests (${{r.coverage_pct}}%) · 3-way rank drift: ${{audit.max_rank_drift ?? "--"}}</span>
@@ -2840,9 +2895,18 @@ function openProfile(modelName, returnEl, pushHash = true) {{
     ${{mRecs.length ? `<div><h3 style="font-size:14px;margin-bottom:6px">Verified Receipts</h3><ul class="bullet-list">${{mRecs.map(rc => `<li style="font-size:12.5px"><b>${{rc.title}} (${{rc.bench}}):</b> ${{rc.text}}</li>`).join("")}}</ul></div>` : ""}}
     <div><h3 style="font-size:14px;margin-bottom:6px">All ${{M.n_benchmarks}} Active Tests</h3>${{benchRows}}</div>
     ${{refRows ? `<div style="padding:8px 10px;background:var(--raised);border:1px solid var(--line);border-radius:8px"><h3 style="font-size:13px;margin-bottom:4px">Retired Informational Reference (Excluded from Score)</h3>${{refRows}}</div>` : ""}}`;
+  const drawerEl = $("#drawerBody");
+  drawerEl.classList.remove("slide-next", "slide-prev");
+  if (navDir !== 0) {{
+    void drawerEl.offsetWidth;
+    drawerEl.classList.add(navDir > 0 ? "slide-next" : "slide-prev");
+    drawerEl.scrollTop = 0;
+  }}
   $("#drawerBg").classList.add("open");
-  $("#drawerBody").focus();
+  drawerEl.focus();
   $("#closeDrawer").onclick = () => closeProfile(returnEl);
+  if ($("#drawerPrev")) $("#drawerPrev").onclick = () => navigateProfile(-1);
+  if ($("#drawerNext")) $("#drawerNext").onclick = () => navigateProfile(1);
 }}
 
 function closeProfile(returnEl, pushHash = true) {{
@@ -3316,8 +3380,28 @@ document.addEventListener("mousemove", e => {{
 }});
 document.addEventListener("mouseleave", () => {{ $("#tip").style.display = "none"; }});
 
-// Drawer & Roulette backdrop close
+// Drawer & Roulette backdrop close + mobile touch swipe left/right on Model Card drawer
 $("#drawerBg").onclick = e => {{ if (e.target === $("#drawerBg")) closeProfile(); }};
+(() => {{
+  const drawerEl = $("#drawerBody");
+  let swipeStartX = null, swipeStartY = null;
+  drawerEl.addEventListener("touchstart", e => {{
+    if (!e.touches || e.touches.length !== 1) {{ swipeStartX = null; return; }}
+    swipeStartX = e.touches[0].clientX;
+    swipeStartY = e.touches[0].clientY;
+  }}, {{ passive: true }});
+  drawerEl.addEventListener("touchend", e => {{
+    if (swipeStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - swipeStartX;
+    const dy = e.changedTouches[0].clientY - swipeStartY;
+    swipeStartX = null;
+    swipeStartY = null;
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {{
+      navigateProfile(dx < 0 ? 1 : -1);
+    }}
+  }}, {{ passive: true }});
+  drawerEl.addEventListener("touchcancel", () => {{ swipeStartX = null; swipeStartY = null; }}, {{ passive: true }});
+}})();
 $("#rouletteBg").onclick = e => {{ if (e.target === $("#rouletteBg")) $("#rouletteBg").classList.remove("open"); }};
 $("#openRoulette").onclick = showRoulette;
 
@@ -3331,6 +3415,10 @@ addEventListener("keydown", e => {{
     if (e.key === "Escape") {{
       if ($("#drawerBg").classList.contains("open")) closeProfile();
       $("#rouletteBg").classList.remove("open");
+    }} else if ($("#drawerBg").classList.contains("open") && !e.metaKey && !e.ctrlKey && !e.altKey) {{
+      if (e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
+      if (e.key === "ArrowLeft") {{ e.preventDefault(); navigateProfile(-1); }}
+      else if (e.key === "ArrowRight") {{ e.preventDefault(); navigateProfile(1); }}
     }}
     return;
   }}
