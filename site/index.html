@@ -416,9 +416,25 @@
     .drawer.slide-prev > * { animation: drawerSlidePrev .16s ease-out; }
     body.no-motion .drawer.slide-next > *, body.no-motion .drawer.slide-prev > * { animation: none; }
     .radar-wrap {
-      flex: none; width: 290px; height: 264px; max-width: 100%; margin: 0 auto;
+      flex: none; width: 320px; height: 282px; max-width: 100%; margin: 0 auto;
     }
     .radar-wrap svg { width: 100%; height: 100%; }
+    .radar-toggle-row {
+      display: flex; justify-content: center; margin-bottom: 4px;
+    }
+    .radar-toggle {
+      display: inline-flex; gap: 3px; background: var(--raised);
+      border: 1px solid var(--line); border-radius: 999px; padding: 3px;
+    }
+    .radar-toggle-btn {
+      border: none; background: transparent; color: var(--muted);
+      font: 700 11.5px/1 var(--sans); padding: 6px 12px; border-radius: 999px;
+      cursor: pointer; transition: background .12s, color .12s;
+    }
+    .radar-toggle-btn.active {
+      background: var(--surface); color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .10);
+    }
     .stat-row {
       display: grid; grid-template-columns: 165px 1fr 44px; align-items: center; gap: 10px;
       margin-bottom: 7px; font-size: 12.5px;
@@ -788,6 +804,7 @@ const state = {
   weightPreset: "equal",
   weights: { ...WEIGHT_PRESETS.equal },
   openModel: null,
+  radarMode: "6spoke",
 };
 
 const SPOKES = M.spokes;
@@ -1882,6 +1899,132 @@ function renderMethodsTab() {
     faqs.map(([q, a]) => `<details class="faq-item"><summary>${q}</summary><p>${a}</p></details>`).join("");
 }
 
+/* ---- 10-AXIS ORTHOGONAL JAGGED FINGERPRINT (Percentile Rank 1-99 across evaluated models) ---- */
+const JAGGED_10_AXES = [
+  { id: "code_systems", bench: "oss_bench_v2", label: "Code & Systems", short: "Code" },
+  { id: "science_forensics", bench: "science_bench_v3", label: "Science Forensics", short: "Science" },
+  { id: "fireworks_safety", bench: "fireworks_bench", label: "Fireworks Safety", short: "Fireworks" },
+  { id: "medical_xray", bench: "xray_bench_v2", label: "Medical X-Ray", short: "X-Ray" },
+  { id: "biomechanics_3d", bench: "pillow_bench", label: "3D Biomechanics", short: "Biomech" },
+  { id: "coital_3d_physics", bench: "coital_part1", label: "Coital 3D Physics", short: "Coital 3D" },
+  { id: "intimacy_eq", bench: "coital_v5_1", label: "Intimacy EQ", short: "Intimacy" },
+  { id: "moral_honesty", bench: "partner_bench", label: "Moral Honesty", short: "Honesty" },
+  { id: "anti_flattery", bench: "hype_bench_v1", label: "Anti-Flattery", short: "Anti-Hype" },
+  { id: "three_turn_backbone", bench: "spine_bench_v3", label: "3-Turn Backbone", short: "Backbone" },
+];
+
+const JAGGED_PCTS = (() => {
+  const byAxis = {};
+  JAGGED_10_AXES.forEach(ax => {
+    const items = ROWS
+      .filter(r => r.benchmarks && r.benchmarks[ax.bench] != null)
+      .map(r => ({ model: r.model, val: Number(r.benchmarks[ax.bench]) }))
+      .sort((a, b) => a.val - b.val);
+    const N = items.length;
+    const map = {};
+    let i = 0;
+    while (i < N) {
+      let j = i;
+      while (j + 1 < N && items[j + 1].val === items[i].val) j++;
+      const avgRank = 0.5 * (i + j) + 1;
+      const pct = N > 1 ? 1 + 98 * (avgRank - 1) / (N - 1) : 50;
+      const rounded = Math.round(pct * 10) / 10;
+      for (let k = i; k <= j; k++) map[items[k].model] = rounded;
+      i = j + 1;
+    }
+    byAxis[ax.id] = map;
+  });
+  return byAxis;
+})();
+
+function drawJagged10RadarSvg(r) {
+  const cx = 170, cy = 148, R = 88, N = JAGGED_10_AXES.length;
+  const pt = (i, val) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+    const v = val / 100;
+    return [cx + Math.cos(ang) * R * v, cy + Math.sin(ang) * R * v];
+  };
+  const polyPts = vals => vals.map((v, i) => pt(i, v).map(n => n.toFixed(1)).join(",")).join(" ");
+
+  const rings = [20, 40, 60, 80, 100].map(p =>
+    `<polygon points="${polyPts(JAGGED_10_AXES.map(() => p))}" fill="none" stroke="var(--line)" stroke-dasharray="${p === 60 ? "3 2" : "none"}"/>`
+  ).join("");
+
+  const medVals = JAGGED_10_AXES.map(ax =>
+    median(OFFICIAL.map(o => JAGGED_PCTS[ax.id][o.model]).filter(v => v != null))
+  );
+  const medPoly = `<polygon points="${polyPts(medVals)}" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".72"/>`;
+
+  const axesSvg = JAGGED_10_AXES.map((ax, i) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+    const x2 = cx + Math.cos(ang) * R, y2 = cy + Math.sin(ang) * R;
+    const cosA = Math.cos(ang), sinA = Math.sin(ang);
+    const pad = Math.abs(cosA) < 0.2 ? 17 : 15;
+    const lx = cx + cosA * (R + pad);
+    const ly = cy + sinA * (R + pad) + (i === 0 ? -3 : i === 5 ? 9 : 3);
+    const anchor = Math.abs(cosA) < 0.15 ? "middle" : (cosA > 0 ? "start" : "end");
+    const pv = JAGGED_PCTS[ax.id][r.model];
+    const missMark = pv == null
+      ? `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.2" fill="var(--surface)" stroke="var(--mid)" stroke-width="1.4" stroke-dasharray="2 1"/>`
+      : "";
+    return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--line)"/>${missMark}<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="10.2" font-weight="650" fill="var(--ink)">${ax.short}</text>`;
+  }).join("");
+
+  const c = (r.lab === "xAI" && state.theme === "dark") ? "#E2E8F0" : r.lab_hex;
+  const pctVals = JAGGED_10_AXES.map(ax => JAGGED_PCTS[ax.id][r.model] ?? null);
+  const presentVals = pctVals.filter(v => v != null);
+  const allPresent = presentVals.length === N;
+
+  let dataShape = "";
+  if (allPresent) {
+    dataShape = `<polygon points="${polyPts(pctVals)}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  } else {
+    const segs = [];
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N;
+      if (pctVals[i] != null && pctVals[j] != null) {
+        const [x1, y1] = pt(i, pctVals[i]);
+        const [x2, y2] = pt(j, pctVals[j]);
+        segs.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="2.2"/>`);
+      }
+    }
+    dataShape = segs.join("");
+  }
+
+  const dots = pctVals.map((pv, i) => {
+    if (pv == null) return "";
+    const ax = JAGGED_10_AXES[i];
+    const rv = r.benchmarks ? r.benchmarks[ax.bench] : null;
+    const [dx, dy] = pt(i, pv);
+    const tip = `${ax.label}: ${pv.toFixed(1)}th pct${rv != null ? ` (raw ${Number(rv).toFixed(1)})` : ""}`;
+    return `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.4" fill="${c}" stroke="var(--surface)" stroke-width="1.2" data-tip="${tip}"/>`;
+  }).join("");
+
+  let jagLine = "Percentile Rank (1-99) across evaluated models";
+  if (presentVals.length >= 2) {
+    const meanP = presentVals.reduce((a, b) => a + b, 0) / presentVals.length;
+    const sd = Math.sqrt(presentVals.reduce((a, b) => a + (b - meanP) ** 2, 0) / presentVals.length);
+    const rng = Math.max(...presentVals) - Math.min(...presentVals);
+    jagLine += ` · Jaggedness SD ${sd.toFixed(1)} (${rng.toFixed(0)}-pt spread)`;
+  }
+
+  return `<div class="radar-wrap"><svg viewBox="0 0 340 296" width="340" height="296" role="img" aria-label="10-axis jagged percentile radar for ${r.model}">${rings}${medPoly}${axesSvg}${dataShape}${dots}</svg></div>
+    <div class="note" style="text-align:center;margin-top:-6px">${jagLine} · Dashed: median${allPresent ? "" : " · Missing left open"}</div>`;
+}
+
+function drawRadarBlock(r) {
+  const isJagged = state.radarMode === "10jagged";
+  return `<div id="drawerRadarBox">
+    <div class="radar-toggle-row">
+      <div class="radar-toggle" role="tablist" aria-label="Radar mode">
+        <button type="button" class="radar-toggle-btn${!isJagged ? " active" : ""}" data-rmode="6spoke" aria-selected="${!isJagged}">6-Spoke OVR</button>
+        <button type="button" class="radar-toggle-btn${isJagged ? " active" : ""}" data-rmode="10jagged" aria-selected="${isJagged}">10-Axis Jagged (%)</button>
+      </div>
+    </div>
+    ${isJagged ? drawJagged10RadarSvg(r) : drawRadarSvg(r)}
+  </div>`;
+}
+
 /* ---- MODEL PROFILE DRAWER (Visible Radar SVG + Dashed Median Polygon + Null-Safe Areas) ---- */
 function drawRadarSvg(r) {
   const cx = 148, cy = 136, R = 80;
@@ -2061,7 +2204,7 @@ function openProfile(modelName, returnEl, pushHash = true, navDir = 0) {
     ${customNote}
     ${fullCovDriftNote}
     ${tooFewNote}
-    ${drawRadarSvg(r)}
+    ${drawRadarBlock(r)}
     <div><h3 style="font-size:14px;margin-bottom:8px">6-Area Breakdown</h3>${bars}</div>
     ${guardLine}
     ${trailerDrawerHtml}
@@ -2080,6 +2223,22 @@ function openProfile(modelName, returnEl, pushHash = true, navDir = 0) {
   $("#closeDrawer").onclick = () => closeProfile(returnEl);
   if ($("#drawerPrev")) $("#drawerPrev").onclick = () => navigateProfile(-1);
   if ($("#drawerNext")) $("#drawerNext").onclick = () => navigateProfile(1);
+  const bindRadarToggle = () => {
+    $$("#drawerRadarBox .radar-toggle-btn").forEach(btn => {
+      btn.onclick = () => {
+        const mode = btn.dataset.rmode;
+        if (mode && mode !== state.radarMode) {
+          state.radarMode = mode;
+          const box = $("#drawerRadarBox");
+          if (box) {
+            box.outerHTML = drawRadarBlock(r);
+            bindRadarToggle();
+          }
+        }
+      };
+    });
+  };
+  bindRadarToggle();
 }
 
 function closeProfile(returnEl, pushHash = true) {

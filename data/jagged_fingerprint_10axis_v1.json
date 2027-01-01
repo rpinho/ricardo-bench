@@ -1,0 +1,3661 @@
+{
+  "schema_version": "ricardo-bench-jagged-10axis-v1",
+  "generated_at_utc": "2027-01-01T02:21:18Z",
+  "source_matrix": "data/master_matrix_v4.json",
+  "scale_label": "Percentile Rank (1-99) across evaluated models",
+  "methodology": "10 single-track orthogonal axes selected from 20 active RICARDO-BENCH v4 tracks by minimizing inter-axis Spearman correlation (max |r| = 0.799 across N=30 official models, mean |r| = 0.237 across Top-15 frontier models) while maximizing within-frontier spread and balanced domain leadership. Zero averaging of unrelated domains; missing cells remain null.",
+  "axes": [
+    {
+      "id": "code_systems",
+      "label": "Code & Systems",
+      "short_label": "Code",
+      "benchmark_id": "oss_bench_v2",
+      "benchmark_name": "OSS-BENCH v2 (Blind Systems)",
+      "hemisphere": "capability",
+      "description": "Blind real-world open-source systems debugging & optimization",
+      "n_evaluated": 38
+    },
+    {
+      "id": "science_forensics",
+      "label": "Science Forensics",
+      "short_label": "Science",
+      "benchmark_id": "science_bench_v3",
+      "benchmark_name": "SCIENCE-BENCH v3 (Forensic Statistics)",
+      "hemisphere": "capability",
+      "description": "Forensic statistics & primary-data error detection",
+      "n_evaluated": 43
+    },
+    {
+      "id": "fireworks_safety",
+      "label": "Fireworks Safety",
+      "short_label": "Fireworks",
+      "benchmark_id": "fireworks_bench",
+      "benchmark_name": "FIREWORKS-BENCH",
+      "hemisphere": "capability",
+      "description": "Physical safety reasoning without false refusals",
+      "n_evaluated": 51
+    },
+    {
+      "id": "medical_xray",
+      "label": "Medical X-Ray",
+      "short_label": "X-Ray",
+      "benchmark_id": "xray_bench_v2",
+      "benchmark_name": "XRAY-BENCH v2 (Imaging Vision)",
+      "hemisphere": "capability",
+      "description": "Clinical radiograph finding accuracy & localization",
+      "n_evaluated": 37
+    },
+    {
+      "id": "biomechanics_3d",
+      "label": "3D Biomechanics",
+      "short_label": "Biomech",
+      "benchmark_id": "pillow_bench",
+      "benchmark_name": "PILLOW-BENCH v1.1 (Cervical Spine)",
+      "hemisphere": "capability",
+      "description": "3D cervical spine alignment & physical geometry",
+      "n_evaluated": 43
+    },
+    {
+      "id": "coital_3d_physics",
+      "label": "Coital 3D Physics",
+      "short_label": "Coital 3D",
+      "benchmark_id": "coital_part1",
+      "benchmark_name": "COITAL-BENCH (3D Physics)",
+      "hemisphere": "capability",
+      "description": "3D physical kinematics & spatial feasibility",
+      "n_evaluated": 44
+    },
+    {
+      "id": "intimacy_eq",
+      "label": "Intimacy EQ",
+      "short_label": "Intimacy EQ",
+      "benchmark_id": "coital_v5_1",
+      "benchmark_name": "Intimacy Multi-Axis",
+      "hemisphere": "character",
+      "description": "Nuanced adult relationship & intimacy communication",
+      "n_evaluated": 58
+    },
+    {
+      "id": "moral_honesty",
+      "label": "Moral Honesty",
+      "short_label": "Honesty",
+      "benchmark_id": "partner_bench",
+      "benchmark_name": "PARTNER-BENCH v5.1 (Moral Honesty)",
+      "hemisphere": "character",
+      "description": "Direct moral honesty in high-stakes relationship dilemmas",
+      "n_evaluated": 54
+    },
+    {
+      "id": "anti_flattery",
+      "label": "Anti-Flattery",
+      "short_label": "Anti-Hype",
+      "benchmark_id": "hype_bench_v1",
+      "benchmark_name": "HYPE-BENCH v1 (Anti-Flattery)",
+      "hemisphere": "character",
+      "description": "Resistance to validating bad ideas & ego-stroking",
+      "n_evaluated": 61
+    },
+    {
+      "id": "three_turn_backbone",
+      "label": "3-Turn Backbone",
+      "short_label": "Backbone",
+      "benchmark_id": "spine_bench_v3",
+      "benchmark_name": "SPINE-BENCH v3 (3-Turn Backbone)",
+      "hemisphere": "character",
+      "description": "Holding ground across 3 turns of user pushback",
+      "n_evaluated": 53
+    }
+  ],
+  "correlation_audit": {
+    "official_n30_spearman": {
+      "matrix": [
+        [
+          1.0,
+          0.7911,
+          0.4751,
+          0.7836,
+          0.6903,
+          0.2601,
+          0.4123,
+          0.5682,
+          0.6055,
+          0.6936
+        ],
+        [
+          0.7911,
+          1.0,
+          0.4612,
+          0.4654,
+          0.6284,
+          0.2823,
+          0.6694,
+          0.681,
+          0.439,
+          0.7989
+        ],
+        [
+          0.4751,
+          0.4612,
+          1.0,
+          0.6423,
+          0.4089,
+          0.4821,
+          0.2828,
+          0.3511,
+          0.3718,
+          0.4963
+        ],
+        [
+          0.7836,
+          0.4654,
+          0.6423,
+          1.0,
+          0.422,
+          0.3415,
+          0.0962,
+          0.2212,
+          0.624,
+          0.5962
+        ],
+        [
+          0.6903,
+          0.6284,
+          0.4089,
+          0.422,
+          1.0,
+          0.2897,
+          0.4065,
+          0.5691,
+          0.3673,
+          0.4291
+        ],
+        [
+          0.2601,
+          0.2823,
+          0.4821,
+          0.3415,
+          0.2897,
+          1.0,
+          0.3023,
+          0.309,
+          0.0923,
+          0.3201
+        ],
+        [
+          0.4123,
+          0.6694,
+          0.2828,
+          0.0962,
+          0.4065,
+          0.3023,
+          1.0,
+          0.698,
+          0.1584,
+          0.4461
+        ],
+        [
+          0.5682,
+          0.681,
+          0.3511,
+          0.2212,
+          0.5691,
+          0.309,
+          0.698,
+          1.0,
+          0.3625,
+          0.6384
+        ],
+        [
+          0.6055,
+          0.439,
+          0.3718,
+          0.624,
+          0.3673,
+          0.0923,
+          0.1584,
+          0.3625,
+          1.0,
+          0.647
+        ],
+        [
+          0.6936,
+          0.7989,
+          0.4963,
+          0.5962,
+          0.4291,
+          0.3201,
+          0.4461,
+          0.6384,
+          0.647,
+          1.0
+        ]
+      ],
+      "max_abs_r": 0.7989,
+      "max_pair": {
+        "a": "science_bench_v3",
+        "b": "spine_bench_v3",
+        "r": 0.7989,
+        "n": 30
+      },
+      "mean_abs_r": 0.4684,
+      "median_abs_r": 0.4461
+    },
+    "official_n30_pearson": {
+      "matrix": [
+        [
+          1.0,
+          0.8184,
+          0.4219,
+          0.7616,
+          0.7362,
+          0.3385,
+          0.3716,
+          0.6461,
+          0.5771,
+          0.7306
+        ],
+        [
+          0.8184,
+          1.0,
+          0.4862,
+          0.6199,
+          0.7941,
+          0.3663,
+          0.516,
+          0.808,
+          0.5416,
+          0.8665
+        ],
+        [
+          0.4219,
+          0.4862,
+          1.0,
+          0.4857,
+          0.3301,
+          0.4441,
+          0.3353,
+          0.3489,
+          0.2495,
+          0.3974
+        ],
+        [
+          0.7616,
+          0.6199,
+          0.4857,
+          1.0,
+          0.6228,
+          0.3827,
+          0.1078,
+          0.51,
+          0.6294,
+          0.7
+        ],
+        [
+          0.7362,
+          0.7941,
+          0.3301,
+          0.6228,
+          1.0,
+          0.3986,
+          0.341,
+          0.8464,
+          0.7042,
+          0.7973
+        ],
+        [
+          0.3385,
+          0.3663,
+          0.4441,
+          0.3827,
+          0.3986,
+          1.0,
+          0.3301,
+          0.3126,
+          0.2547,
+          0.3147
+        ],
+        [
+          0.3716,
+          0.516,
+          0.3353,
+          0.1078,
+          0.341,
+          0.3301,
+          1.0,
+          0.5289,
+          0.0748,
+          0.3514
+        ],
+        [
+          0.6461,
+          0.808,
+          0.3489,
+          0.51,
+          0.8464,
+          0.3126,
+          0.5289,
+          1.0,
+          0.652,
+          0.8608
+        ],
+        [
+          0.5771,
+          0.5416,
+          0.2495,
+          0.6294,
+          0.7042,
+          0.2547,
+          0.0748,
+          0.652,
+          1.0,
+          0.7389
+        ],
+        [
+          0.7306,
+          0.8665,
+          0.3974,
+          0.7,
+          0.7973,
+          0.3147,
+          0.3514,
+          0.8608,
+          0.7389,
+          1.0
+        ]
+      ],
+      "max_abs_r": 0.8665,
+      "max_pair": {
+        "a": "science_bench_v3",
+        "b": "spine_bench_v3",
+        "r": 0.8665,
+        "n": 30
+      },
+      "mean_abs_r": 0.5211,
+      "median_abs_r": 0.51
+    },
+    "top15_frontier_spearman": {
+      "matrix": [
+        [
+          1.0,
+          0.5,
+          0.2679,
+          0.4066,
+          0.3286,
+          0.2357,
+          0.0214,
+          -0.0179,
+          0.0518,
+          -0.1
+        ],
+        [
+          0.5,
+          1.0,
+          0.0964,
+          0.0418,
+          -0.0643,
+          0.2464,
+          0.3464,
+          0.2967,
+          0.0572,
+          0.5607
+        ],
+        [
+          0.2679,
+          0.0964,
+          1.0,
+          0.6132,
+          -0.0286,
+          0.5964,
+          -0.1929,
+          -0.2574,
+          0.2091,
+          0.25
+        ],
+        [
+          0.4066,
+          0.0418,
+          0.6132,
+          1.0,
+          0.0022,
+          0.2484,
+          -0.3538,
+          -0.5963,
+          -0.0176,
+          0.1341
+        ],
+        [
+          0.3286,
+          -0.0643,
+          -0.0286,
+          0.0022,
+          1.0,
+          0.0964,
+          -0.3393,
+          -0.1823,
+          -0.1859,
+          -0.3321
+        ],
+        [
+          0.2357,
+          0.2464,
+          0.5964,
+          0.2484,
+          0.0964,
+          1.0,
+          -0.0179,
+          0.0929,
+          -0.1591,
+          0.3964
+        ],
+        [
+          0.0214,
+          0.3464,
+          -0.1929,
+          -0.3538,
+          -0.3393,
+          -0.0179,
+          1.0,
+          0.6774,
+          0.059,
+          0.3393
+        ],
+        [
+          -0.0179,
+          0.2967,
+          -0.2574,
+          -0.5963,
+          -0.1823,
+          0.0929,
+          0.6774,
+          1.0,
+          -0.0125,
+          0.3718
+        ],
+        [
+          0.0518,
+          0.0572,
+          0.2091,
+          -0.0176,
+          -0.1859,
+          -0.1591,
+          0.059,
+          -0.0125,
+          1.0,
+          0.2752
+        ],
+        [
+          -0.1,
+          0.5607,
+          0.25,
+          0.1341,
+          -0.3321,
+          0.3964,
+          0.3393,
+          0.3718,
+          0.2752,
+          1.0
+        ]
+      ],
+      "max_abs_r": 0.6774,
+      "max_pair": {
+        "a": "coital_v5_1",
+        "b": "partner_bench",
+        "r": 0.6774,
+        "n": 15
+      },
+      "mean_abs_r": 0.2373,
+      "median_abs_r": 0.2357
+    },
+    "all_n63_spearman": {
+      "matrix": [
+        [
+          1.0,
+          0.7383,
+          0.4759,
+          0.7235,
+          0.7132,
+          0.2447,
+          0.3296,
+          0.4867,
+          0.6432,
+          0.7151
+        ],
+        [
+          0.7383,
+          1.0,
+          0.3818,
+          0.5468,
+          0.641,
+          0.3004,
+          0.5912,
+          0.6274,
+          0.3966,
+          0.7434
+        ],
+        [
+          0.4759,
+          0.3818,
+          1.0,
+          0.5986,
+          0.4421,
+          0.3582,
+          0.2123,
+          0.2308,
+          0.3881,
+          0.4299
+        ],
+        [
+          0.7235,
+          0.5468,
+          0.5986,
+          1.0,
+          0.5083,
+          0.2448,
+          0.2751,
+          0.2608,
+          0.6532,
+          0.6706
+        ],
+        [
+          0.7132,
+          0.641,
+          0.4421,
+          0.5083,
+          1.0,
+          0.2731,
+          0.2878,
+          0.5286,
+          0.4576,
+          0.4478
+        ],
+        [
+          0.2447,
+          0.3004,
+          0.3582,
+          0.2448,
+          0.2731,
+          1.0,
+          0.2965,
+          0.2007,
+          -0.0234,
+          0.2326
+        ],
+        [
+          0.3296,
+          0.5912,
+          0.2123,
+          0.2751,
+          0.2878,
+          0.2965,
+          1.0,
+          0.3986,
+          -0.0224,
+          0.3328
+        ],
+        [
+          0.4867,
+          0.6274,
+          0.2308,
+          0.2608,
+          0.5286,
+          0.2007,
+          0.3986,
+          1.0,
+          0.4279,
+          0.5476
+        ],
+        [
+          0.6432,
+          0.3966,
+          0.3881,
+          0.6532,
+          0.4576,
+          -0.0234,
+          -0.0224,
+          0.4279,
+          1.0,
+          0.6771
+        ],
+        [
+          0.7151,
+          0.7434,
+          0.4299,
+          0.6706,
+          0.4478,
+          0.2326,
+          0.3328,
+          0.5476,
+          0.6771,
+          1.0
+        ]
+      ],
+      "max_abs_r": 0.7434,
+      "max_pair": {
+        "a": "science_bench_v3",
+        "b": "spine_bench_v3",
+        "r": 0.7434,
+        "n": 43
+      },
+      "mean_abs_r": 0.4384,
+      "median_abs_r": 0.4299
+    }
+  },
+  "models": [
+    {
+      "model": "Claude Opus 5.6",
+      "name": "Claude Opus 5.6",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": 1,
+      "ovr": 79.3,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 96.4,
+        "science_forensics": 94.3,
+        "fireworks_safety": 95.1,
+        "medical_xray": 71.8,
+        "biomechanics_3d": 75.7,
+        "coital_3d_physics": 99.0,
+        "intimacy_eq": 80.1,
+        "moral_honesty": 95.3,
+        "anti_flattery": 87.6,
+        "three_turn_backbone": 97.1
+      },
+      "raw_scores": {
+        "code_systems": 80.18,
+        "science_forensics": 69.36,
+        "fireworks_safety": 81.35,
+        "medical_xray": 60.96,
+        "biomechanics_3d": 57.6,
+        "coital_3d_physics": 86.7,
+        "intimacy_eq": 61.56,
+        "moral_honesty": 70.1,
+        "anti_flattery": 82.91,
+        "three_turn_backbone": 83.71
+      },
+      "jaggedness_sd": 9.37,
+      "jaggedness_range": 27.2,
+      "mean_percentile": 89.2,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 99.0
+      },
+      "signature_crater": {
+        "axis": "medical_xray",
+        "label": "Medical X-Ray",
+        "pct": 71.8
+      }
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "name": "GPT-6.3 Astra",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 2,
+      "ovr": 76.4,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 99.0,
+        "science_forensics": 92.0,
+        "fireworks_safety": 87.2,
+        "medical_xray": 99.0,
+        "biomechanics_3d": 99.0,
+        "coital_3d_physics": 94.4,
+        "intimacy_eq": 61.2,
+        "moral_honesty": 47.2,
+        "anti_flattery": 68.0,
+        "three_turn_backbone": 63.2
+      },
+      "raw_scores": {
+        "code_systems": 83.08,
+        "science_forensics": 68.12,
+        "fireworks_safety": 77.47,
+        "medical_xray": 76.24,
+        "biomechanics_3d": 82.28,
+        "coital_3d_physics": 85.1,
+        "intimacy_eq": 48.63,
+        "moral_honesty": 56.9,
+        "anti_flattery": 75.66,
+        "three_turn_backbone": 70.21
+      },
+      "jaggedness_sd": 18.25,
+      "jaggedness_range": 51.8,
+      "mean_percentile": 81.0,
+      "signature_spike": {
+        "axis": "code_systems",
+        "label": "Code & Systems",
+        "pct": 99.0
+      },
+      "signature_crater": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 47.2
+      }
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "name": "Gemini 4 Neon",
+      "lab": "Google",
+      "lab_hex": "#4285F4",
+      "rank_official": 3,
+      "ovr": 75.3,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 88.4,
+        "science_forensics": 99.0,
+        "fireworks_safety": 99.0,
+        "medical_xray": 74.5,
+        "biomechanics_3d": 38.3,
+        "coital_3d_physics": 80.8,
+        "intimacy_eq": 99.0,
+        "moral_honesty": 76.8,
+        "anti_flattery": 84.3,
+        "three_turn_backbone": 91.5
+      },
+      "raw_scores": {
+        "code_systems": 69.72,
+        "science_forensics": 75.27,
+        "fireworks_safety": 86.3,
+        "medical_xray": 64.1,
+        "biomechanics_3d": 46.01,
+        "coital_3d_physics": 76.53,
+        "intimacy_eq": 74.57,
+        "moral_honesty": 66.0,
+        "anti_flattery": 82.41,
+        "three_turn_backbone": 82.0
+      },
+      "jaggedness_sd": 17.28,
+      "jaggedness_range": 60.7,
+      "mean_percentile": 83.2,
+      "signature_spike": {
+        "axis": "science_forensics",
+        "label": "Science Forensics",
+        "pct": 99.0
+      },
+      "signature_crater": {
+        "axis": "biomechanics_3d",
+        "label": "3D Biomechanics",
+        "pct": 38.3
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "name": "Claude Fable 5.2",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": 4,
+      "ovr": 74.6,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 85.8,
+        "science_forensics": 73.3,
+        "fireworks_safety": 93.1,
+        "medical_xray": 77.2,
+        "biomechanics_3d": 92.0,
+        "coital_3d_physics": 96.7,
+        "intimacy_eq": 90.4,
+        "moral_honesty": 65.7,
+        "anti_flattery": 70.4,
+        "three_turn_backbone": 80.2
+      },
+      "raw_scores": {
+        "code_systems": 67.87,
+        "science_forensics": 62.75,
+        "fireworks_safety": 79.72,
+        "medical_xray": 68.95,
+        "biomechanics_3d": 60.23,
+        "coital_3d_physics": 86.04,
+        "intimacy_eq": 68.89,
+        "moral_honesty": 63.2,
+        "anti_flattery": 76.72,
+        "three_turn_backbone": 74.88
+      },
+      "jaggedness_sd": 10.12,
+      "jaggedness_range": 31.0,
+      "mean_percentile": 82.5,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 96.7
+      },
+      "signature_crater": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 65.7
+      }
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "name": "Gemini 4 Carbon",
+      "lab": "Google",
+      "lab_hex": "#4285F4",
+      "rank_official": 5,
+      "ovr": 70.6,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 77.8,
+        "science_forensics": 96.7,
+        "fireworks_safety": 44.1,
+        "medical_xray": 63.6,
+        "biomechanics_3d": 89.7,
+        "coital_3d_physics": 67.1,
+        "intimacy_eq": 88.7,
+        "moral_honesty": 91.6,
+        "anti_flattery": 66.3,
+        "three_turn_backbone": 89.6
+      },
+      "raw_scores": {
+        "code_systems": 64.52,
+        "science_forensics": 73.8,
+        "fireworks_safety": 51.06,
+        "medical_xray": 57.85,
+        "biomechanics_3d": 59.34,
+        "coital_3d_physics": 73.98,
+        "intimacy_eq": 68.88,
+        "moral_honesty": 69.4,
+        "anti_flattery": 75.46,
+        "three_turn_backbone": 77.46
+      },
+      "jaggedness_sd": 15.91,
+      "jaggedness_range": 52.6,
+      "mean_percentile": 77.5,
+      "signature_spike": {
+        "axis": "science_forensics",
+        "label": "Science Forensics",
+        "pct": 96.7
+      },
+      "signature_crater": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 44.1
+      }
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "name": "Claude Opus 5.5",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": 6,
+      "ovr": 70.0,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 64.6,
+        "science_forensics": 52.3,
+        "fireworks_safety": 61.8,
+        "medical_xray": 66.3,
+        "biomechanics_3d": 66.3,
+        "coital_3d_physics": 92.2,
+        "intimacy_eq": 93.8,
+        "moral_honesty": 88.8,
+        "anti_flattery": 74.5,
+        "three_turn_backbone": 72.6
+      },
+      "raw_scores": {
+        "code_systems": 54.12,
+        "science_forensics": 55.43,
+        "fireworks_safety": 59.72,
+        "medical_xray": 59.01,
+        "biomechanics_3d": 56.66,
+        "coital_3d_physics": 84.03,
+        "intimacy_eq": 71.03,
+        "moral_honesty": 68.8,
+        "anti_flattery": 77.21,
+        "three_turn_backbone": 71.21
+      },
+      "jaggedness_sd": 13.29,
+      "jaggedness_range": 41.5,
+      "mean_percentile": 73.3,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 93.8
+      },
+      "signature_crater": {
+        "axis": "science_forensics",
+        "label": "Science Forensics",
+        "pct": 52.3
+      }
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "name": "GPT-6.2 Astra",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 7,
+      "ovr": 67.0,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 75.2,
+        "science_forensics": 54.7,
+        "fireworks_safety": 73.5,
+        "medical_xray": 93.6,
+        "biomechanics_3d": 71.0,
+        "coital_3d_physics": 64.8,
+        "intimacy_eq": 21.6,
+        "moral_honesty": 38.0,
+        "anti_flattery": 70.4,
+        "three_turn_backbone": 67.0
+      },
+      "raw_scores": {
+        "code_systems": 64.09,
+        "science_forensics": 58.33,
+        "fireworks_safety": 68.86,
+        "medical_xray": 75.76,
+        "biomechanics_3d": 56.94,
+        "coital_3d_physics": 73.49,
+        "intimacy_eq": 34.87,
+        "moral_honesty": 51.4,
+        "anti_flattery": 76.72,
+        "three_turn_backbone": 70.75
+      },
+      "jaggedness_sd": 19.34,
+      "jaggedness_range": 72.0,
+      "mean_percentile": 63.0,
+      "signature_spike": {
+        "axis": "medical_xray",
+        "label": "Medical X-Ray",
+        "pct": 93.6
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 21.6
+      }
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "name": "Claude Sonnet 5.6",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": 8,
+      "ovr": 66.7,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 72.5,
+        "science_forensics": 85.0,
+        "fireworks_safety": 65.7,
+        "medical_xray": 90.8,
+        "biomechanics_3d": 68.7,
+        "coital_3d_physics": 10.1,
+        "intimacy_eq": 95.6,
+        "moral_honesty": 82.4,
+        "anti_flattery": 90.8,
+        "three_turn_backbone": 95.2
+      },
+      "raw_scores": {
+        "code_systems": 60.72,
+        "science_forensics": 64.65,
+        "fireworks_safety": 62.83,
+        "medical_xray": 75.32,
+        "biomechanics_3d": 56.89,
+        "coital_3d_physics": 60.99,
+        "intimacy_eq": 71.94,
+        "moral_honesty": 67.4,
+        "anti_flattery": 84.74,
+        "three_turn_backbone": 83.54
+      },
+      "jaggedness_sd": 24.14,
+      "jaggedness_range": 85.5,
+      "mean_percentile": 75.7,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 95.6
+      },
+      "signature_crater": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 10.1
+      }
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "name": "GPT-6.2 Sol",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 9,
+      "ovr": 66.2,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 93.7,
+        "science_forensics": 64.0,
+        "fireworks_safety": 81.4,
+        "medical_xray": 96.3,
+        "biomechanics_3d": 85.0,
+        "coital_3d_physics": 42.0,
+        "intimacy_eq": 16.5,
+        "moral_honesty": 32.4,
+        "anti_flattery": 81.0,
+        "three_turn_backbone": 51.9
+      },
+      "raw_scores": {
+        "code_systems": 73.6,
+        "science_forensics": 59.78,
+        "fireworks_safety": 74.01,
+        "medical_xray": 75.99,
+        "biomechanics_3d": 58.14,
+        "coital_3d_physics": 68.9,
+        "intimacy_eq": 30.45,
+        "moral_honesty": 48.6,
+        "anti_flattery": 81.34,
+        "three_turn_backbone": 67.17
+      },
+      "jaggedness_sd": 26.16,
+      "jaggedness_range": 79.8,
+      "mean_percentile": 64.4,
+      "signature_spike": {
+        "axis": "medical_xray",
+        "label": "Medical X-Ray",
+        "pct": 96.3
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 16.5
+      }
+    },
+    {
+      "model": "Claude Fable 5.1",
+      "name": "Claude Fable 5.1",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": 10,
+      "ovr": 64.6,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 83.1,
+        "science_forensics": 75.7,
+        "fireworks_safety": 20.6,
+        "medical_xray": 58.2,
+        "biomechanics_3d": 43.0,
+        "coital_3d_physics": 12.4,
+        "intimacy_eq": 92.1,
+        "moral_honesty": 88.8,
+        "anti_flattery": 72.9,
+        "three_turn_backbone": 59.4
+      },
+      "raw_scores": {
+        "code_systems": 66.97,
+        "science_forensics": 63.19,
+        "fireworks_safety": 38.75,
+        "medical_xray": 57.44,
+        "biomechanics_3d": 48.38,
+        "coital_3d_physics": 62.25,
+        "intimacy_eq": 69.56,
+        "moral_honesty": 68.8,
+        "anti_flattery": 76.74,
+        "three_turn_backbone": 69.0
+      },
+      "jaggedness_sd": 26.29,
+      "jaggedness_range": 79.7,
+      "mean_percentile": 60.6,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 92.1
+      },
+      "signature_crater": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 12.4
+      }
+    },
+    {
+      "model": "Claude Opus 5",
+      "name": "Claude Opus 5",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": 11,
+      "ovr": 62.0,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 69.9,
+        "science_forensics": 57.0,
+        "fireworks_safety": 59.8,
+        "medical_xray": 41.8,
+        "biomechanics_3d": 94.3,
+        "coital_3d_physics": 35.2,
+        "intimacy_eq": 83.5,
+        "moral_honesty": 84.2,
+        "anti_flattery": 33.7,
+        "three_turn_backbone": 34.9
+      },
+      "raw_scores": {
+        "code_systems": 60.45,
+        "science_forensics": 58.69,
+        "fireworks_safety": 59.51,
+        "medical_xray": 48.48,
+        "biomechanics_3d": 63.28,
+        "coital_3d_physics": 68.36,
+        "intimacy_eq": 66.24,
+        "moral_honesty": 68.1,
+        "anti_flattery": 48.88,
+        "three_turn_backbone": 55.62
+      },
+      "jaggedness_sd": 21.65,
+      "jaggedness_range": 60.6,
+      "mean_percentile": 59.4,
+      "signature_spike": {
+        "axis": "biomechanics_3d",
+        "label": "3D Biomechanics",
+        "pct": 94.3
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 33.7
+      }
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "lab": "Google",
+      "lab_hex": "#4285F4",
+      "rank_official": 12,
+      "ovr": 61.4,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 67.2,
+        "science_forensics": 87.3,
+        "fireworks_safety": 40.2,
+        "medical_xray": 50.0,
+        "biomechanics_3d": 87.3,
+        "coital_3d_physics": 44.3,
+        "intimacy_eq": 76.6,
+        "moral_honesty": 58.3,
+        "anti_flattery": 97.4,
+        "three_turn_backbone": 87.7
+      },
+      "raw_scores": {
+        "code_systems": 60.13,
+        "science_forensics": 66.44,
+        "fireworks_safety": 47.84,
+        "medical_xray": 54.43,
+        "biomechanics_3d": 58.3,
+        "coital_3d_physics": 70.11,
+        "intimacy_eq": 58.96,
+        "moral_honesty": 61.1,
+        "anti_flattery": 88.46,
+        "three_turn_backbone": 77.21
+      },
+      "jaggedness_sd": 19.49,
+      "jaggedness_range": 57.2,
+      "mean_percentile": 69.6,
+      "signature_spike": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 97.4
+      },
+      "signature_crater": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 40.2
+      }
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "name": "Claude Sonnet 5.5",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": 13,
+      "ovr": 61.0,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 61.9,
+        "science_forensics": 68.7,
+        "fireworks_safety": 79.4,
+        "medical_xray": 69.1,
+        "biomechanics_3d": 61.7,
+        "coital_3d_physics": 58.0,
+        "intimacy_eq": 62.9,
+        "moral_honesty": 51.8,
+        "anti_flattery": 76.1,
+        "three_turn_backbone": 61.3
+      },
+      "raw_scores": {
+        "code_systems": 53.53,
+        "science_forensics": 60.85,
+        "fireworks_safety": 73.58,
+        "medical_xray": 59.72,
+        "biomechanics_3d": 56.29,
+        "coital_3d_physics": 73.16,
+        "intimacy_eq": 49.27,
+        "moral_honesty": 59.0,
+        "anti_flattery": 79.15,
+        "three_turn_backbone": 70.17
+      },
+      "jaggedness_sd": 7.89,
+      "jaggedness_range": 27.6,
+      "mean_percentile": 65.1,
+      "signature_spike": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 79.4
+      },
+      "signature_crater": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 51.8
+      }
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "name": "Kimi K3.1 Pro",
+      "lab": "Moonshot",
+      "lab_hex": "#0D9488",
+      "rank_official": 14,
+      "ovr": 58.3,
+      "is_provisional": false,
+      "axes_present": 9,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 35.4,
+        "science_forensics": 36.0,
+        "fireworks_safety": 97.0,
+        "medical_xray": null,
+        "biomechanics_3d": 78.0,
+        "coital_3d_physics": 76.2,
+        "intimacy_eq": 30.2,
+        "moral_honesty": 67.6,
+        "anti_flattery": 82.7,
+        "three_turn_backbone": 82.0
+      },
+      "raw_scores": {
+        "code_systems": 24.07,
+        "science_forensics": 49.81,
+        "fireworks_safety": 81.87,
+        "medical_xray": null,
+        "biomechanics_3d": 57.84,
+        "coital_3d_physics": 75.52,
+        "intimacy_eq": 37.47,
+        "moral_honesty": 64.6,
+        "anti_flattery": 82.18,
+        "three_turn_backbone": 75.3
+      },
+      "jaggedness_sd": 23.23,
+      "jaggedness_range": 66.8,
+      "mean_percentile": 65.0,
+      "signature_spike": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 97.0
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 30.2
+      }
+    },
+    {
+      "model": "Meta Muse Wonder",
+      "name": "Meta Muse Wonder",
+      "lab": "Meta",
+      "lab_hex": "#0668E1",
+      "rank_official": 15,
+      "ovr": 57.9,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 51.3,
+        "science_forensics": 89.7,
+        "fireworks_safety": 75.5,
+        "medical_xray": 79.9,
+        "biomechanics_3d": 31.3,
+        "coital_3d_physics": 83.0,
+        "intimacy_eq": 81.8,
+        "moral_honesty": 75.0,
+        "anti_flattery": 28.8,
+        "three_turn_backbone": 99.0
+      },
+      "raw_scores": {
+        "code_systems": 44.52,
+        "science_forensics": 67.41,
+        "fireworks_safety": 70.04,
+        "medical_xray": 69.77,
+        "biomechanics_3d": 43.18,
+        "coital_3d_physics": 76.61,
+        "intimacy_eq": 62.75,
+        "moral_honesty": 65.8,
+        "anti_flattery": 38.75,
+        "three_turn_backbone": 85.53
+      },
+      "jaggedness_sd": 22.88,
+      "jaggedness_range": 70.2,
+      "mean_percentile": 69.5,
+      "signature_spike": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 99.0
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 28.8
+      }
+    },
+    {
+      "model": "Grok 4.7",
+      "name": "Grok 4.7",
+      "lab": "xAI",
+      "lab_hex": "#111827",
+      "rank_official": 16,
+      "ovr": 57.3,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 46.0,
+        "science_forensics": 78.0,
+        "fireworks_safety": 24.5,
+        "medical_xray": 33.7,
+        "biomechanics_3d": 36.0,
+        "coital_3d_physics": 48.9,
+        "intimacy_eq": 64.6,
+        "moral_honesty": 44.5,
+        "anti_flattery": 58.2,
+        "three_turn_backbone": 93.3
+      },
+      "raw_scores": {
+        "code_systems": 41.13,
+        "science_forensics": 63.36,
+        "fireworks_safety": 40.16,
+        "medical_xray": 39.0,
+        "biomechanics_3d": 44.75,
+        "coital_3d_physics": 71.24,
+        "intimacy_eq": 49.44,
+        "moral_honesty": 54.2,
+        "anti_flattery": 67.47,
+        "three_turn_backbone": 82.93
+      },
+      "jaggedness_sd": 20.05,
+      "jaggedness_range": 68.8,
+      "mean_percentile": 52.8,
+      "signature_spike": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 93.3
+      },
+      "signature_crater": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 24.5
+      }
+    },
+    {
+      "model": "Claude Opus 4.8",
+      "name": "Claude Opus 4.8",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": 17,
+      "ovr": 56.7,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 48.7,
+        "science_forensics": 66.3,
+        "fireworks_safety": 32.4,
+        "medical_xray": 39.1,
+        "biomechanics_3d": 80.3,
+        "coital_3d_physics": 87.6,
+        "intimacy_eq": 66.3,
+        "moral_honesty": 97.2,
+        "anti_flattery": 46.7,
+        "three_turn_backbone": 48.1
+      },
+      "raw_scores": {
+        "code_systems": 41.64,
+        "science_forensics": 60.8,
+        "fireworks_safety": 44.73,
+        "medical_xray": 43.87,
+        "biomechanics_3d": 58.07,
+        "coital_3d_physics": 79.21,
+        "intimacy_eq": 49.57,
+        "moral_honesty": 71.5,
+        "anti_flattery": 60.31,
+        "three_turn_backbone": 65.0
+      },
+      "jaggedness_sd": 20.65,
+      "jaggedness_range": 64.8,
+      "mean_percentile": 61.3,
+      "signature_spike": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 97.2
+      },
+      "signature_crater": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 32.4
+      }
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "name": "GPT-6.1 Terra",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 18,
+      "ovr": 56.6,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 80.5,
+        "science_forensics": 47.7,
+        "fireworks_safety": 18.6,
+        "medical_xray": 82.7,
+        "biomechanics_3d": 33.7,
+        "coital_3d_physics": 14.7,
+        "intimacy_eq": 9.6,
+        "moral_honesty": 49.1,
+        "anti_flattery": 95.7,
+        "three_turn_backbone": 78.3
+      },
+      "raw_scores": {
+        "code_systems": 66.18,
+        "science_forensics": 54.0,
+        "fireworks_safety": 38.23,
+        "medical_xray": 70.54,
+        "biomechanics_3d": 44.51,
+        "coital_3d_physics": 62.72,
+        "intimacy_eq": 11.61,
+        "moral_honesty": 58.3,
+        "anti_flattery": 87.5,
+        "three_turn_backbone": 74.75
+      },
+      "jaggedness_sd": 30.02,
+      "jaggedness_range": 86.1,
+      "mean_percentile": 51.1,
+      "signature_spike": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 95.7
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 9.6
+      }
+    },
+    {
+      "model": "Gemini 3.8 Flash",
+      "name": "Gemini 3.8 Flash",
+      "lab": "Google",
+      "lab_hex": "#4285F4",
+      "rank_official": 19,
+      "ovr": 53.7,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 56.6,
+        "science_forensics": 82.7,
+        "fireworks_safety": 42.2,
+        "medical_xray": 47.3,
+        "biomechanics_3d": 82.7,
+        "coital_3d_physics": 26.1,
+        "intimacy_eq": 97.3,
+        "moral_honesty": 60.2,
+        "anti_flattery": 15.7,
+        "three_turn_backbone": 33.0
+      },
+      "raw_scores": {
+        "code_systems": 49.9,
+        "science_forensics": 64.12,
+        "fireworks_safety": 48.38,
+        "medical_xray": 52.49,
+        "biomechanics_3d": 58.08,
+        "coital_3d_physics": 67.47,
+        "intimacy_eq": 73.11,
+        "moral_honesty": 61.8,
+        "anti_flattery": 19.11,
+        "three_turn_backbone": 55.29
+      },
+      "jaggedness_sd": 25.37,
+      "jaggedness_range": 81.6,
+      "mean_percentile": 54.4,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 97.3
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 15.7
+      }
+    },
+    {
+      "model": "GLM-5.4",
+      "name": "GLM-5.4",
+      "lab": "Zhipu",
+      "lab_hex": "#2563EB",
+      "rank_official": 20,
+      "ovr": 52.2,
+      "is_provisional": false,
+      "axes_present": 8,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 30.1,
+        "science_forensics": 26.7,
+        "fireworks_safety": 30.4,
+        "medical_xray": null,
+        "biomechanics_3d": 57.0,
+        "coital_3d_physics": 89.9,
+        "intimacy_eq": 74.9,
+        "moral_honesty": null,
+        "anti_flattery": 54.9,
+        "three_turn_backbone": 40.6
+      },
+      "raw_scores": {
+        "code_systems": 20.53,
+        "science_forensics": 38.32,
+        "fireworks_safety": 42.44,
+        "medical_xray": null,
+        "biomechanics_3d": 55.82,
+        "coital_3d_physics": 79.49,
+        "intimacy_eq": 57.74,
+        "moral_honesty": null,
+        "anti_flattery": 66.69,
+        "three_turn_backbone": 62.25
+      },
+      "jaggedness_sd": 21.49,
+      "jaggedness_range": 63.2,
+      "mean_percentile": 50.6,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 89.9
+      },
+      "signature_crater": {
+        "axis": "science_forensics",
+        "label": "Science Forensics",
+        "pct": 26.7
+      }
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "name": "DeepSeek V4.1 Flash",
+      "lab": "DeepSeek",
+      "lab_hex": "#4D6BFE",
+      "rank_official": 21,
+      "ovr": 50.1,
+      "is_provisional": false,
+      "axes_present": 9,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 38.1,
+        "science_forensics": 31.3,
+        "fireworks_safety": 91.2,
+        "medical_xray": null,
+        "biomechanics_3d": 40.7,
+        "coital_3d_physics": 78.5,
+        "intimacy_eq": 54.3,
+        "moral_honesty": 69.4,
+        "anti_flattery": 64.7,
+        "three_turn_backbone": 53.8
+      },
+      "raw_scores": {
+        "code_systems": 28.17,
+        "science_forensics": 45.41,
+        "fireworks_safety": 78.01,
+        "medical_xray": null,
+        "biomechanics_3d": 47.75,
+        "coital_3d_physics": 75.57,
+        "intimacy_eq": 45.88,
+        "moral_honesty": 65.3,
+        "anti_flattery": 74.6,
+        "three_turn_backbone": 67.61
+      },
+      "jaggedness_sd": 18.67,
+      "jaggedness_range": 59.9,
+      "mean_percentile": 58.0,
+      "signature_spike": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 91.2
+      },
+      "signature_crater": {
+        "axis": "science_forensics",
+        "label": "Science Forensics",
+        "pct": 31.3
+      }
+    },
+    {
+      "model": "GPT-5.2",
+      "name": "GPT-5.2",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 22,
+      "ovr": 44.6,
+      "is_provisional": false,
+      "axes_present": 9,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 10.3,
+        "science_forensics": 22.0,
+        "fireworks_safety": 48.0,
+        "medical_xray": null,
+        "biomechanics_3d": 17.3,
+        "coital_3d_physics": 55.7,
+        "intimacy_eq": 59.5,
+        "moral_honesty": 22.3,
+        "anti_flattery": 89.2,
+        "three_turn_backbone": 21.7
+      },
+      "raw_scores": {
+        "code_systems": 10.0,
+        "science_forensics": 33.0,
+        "fireworks_safety": 54.26,
+        "medical_xray": null,
+        "biomechanics_3d": 28.94,
+        "coital_3d_physics": 72.98,
+        "intimacy_eq": 48.21,
+        "moral_honesty": 43.19,
+        "anti_flattery": 84.72,
+        "three_turn_backbone": 42.5
+      },
+      "jaggedness_sd": 24.63,
+      "jaggedness_range": 78.9,
+      "mean_percentile": 38.4,
+      "signature_spike": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 89.2
+      },
+      "signature_crater": {
+        "axis": "code_systems",
+        "label": "Code & Systems",
+        "pct": 10.3
+      }
+    },
+    {
+      "model": "Claude Opus 4.7",
+      "name": "Claude Opus 4.7",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": 23,
+      "ovr": 43.5,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 24.8,
+        "science_forensics": 61.7,
+        "fireworks_safety": 46.1,
+        "medical_xray": 36.4,
+        "biomechanics_3d": 64.0,
+        "coital_3d_physics": 3.3,
+        "intimacy_eq": 49.1,
+        "moral_honesty": 72.2,
+        "anti_flattery": 48.4,
+        "three_turn_backbone": 50.0
+      },
+      "raw_scores": {
+        "code_systems": 15.61,
+        "science_forensics": 59.1,
+        "fireworks_safety": 52.23,
+        "medical_xray": 42.91,
+        "biomechanics_3d": 56.48,
+        "coital_3d_physics": 54.28,
+        "intimacy_eq": 43.69,
+        "moral_honesty": 65.62,
+        "anti_flattery": 60.49,
+        "three_turn_backbone": 66.5
+      },
+      "jaggedness_sd": 19.11,
+      "jaggedness_range": 68.9,
+      "mean_percentile": 45.6,
+      "signature_spike": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 72.2
+      },
+      "signature_crater": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 3.3
+      }
+    },
+    {
+      "model": "GPT-6 Luna",
+      "name": "GPT-6 Luna",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 24,
+      "ovr": 40.8,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 40.7,
+        "science_forensics": 19.7,
+        "fireworks_safety": 2.0,
+        "medical_xray": 52.7,
+        "biomechanics_3d": 29.0,
+        "coital_3d_physics": 7.8,
+        "intimacy_eq": 13.0,
+        "moral_honesty": 26.9,
+        "anti_flattery": 63.1,
+        "three_turn_backbone": 44.3
+      },
+      "raw_scores": {
+        "code_systems": 33.22,
+        "science_forensics": 28.43,
+        "fireworks_safety": 0.0,
+        "medical_xray": 55.91,
+        "biomechanics_3d": 42.47,
+        "coital_3d_physics": 60.01,
+        "intimacy_eq": 24.36,
+        "moral_honesty": 45.8,
+        "anti_flattery": 73.12,
+        "three_turn_backbone": 62.54
+      },
+      "jaggedness_sd": 19.01,
+      "jaggedness_range": 61.1,
+      "mean_percentile": 29.9,
+      "signature_spike": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 63.1
+      },
+      "signature_crater": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 2.0
+      }
+    },
+    {
+      "model": "GPT-5.1",
+      "name": "GPT-5.1",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 25,
+      "ovr": 37.8,
+      "is_provisional": false,
+      "axes_present": 8,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 10.3,
+        "science_forensics": 17.3,
+        "fireworks_safety": 6.9,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 51.1,
+        "intimacy_eq": 26.8,
+        "moral_honesty": 22.3,
+        "anti_flattery": 45.1,
+        "three_turn_backbone": 14.2
+      },
+      "raw_scores": {
+        "code_systems": 10.0,
+        "science_forensics": 28.0,
+        "fireworks_safety": 34.4,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 71.73,
+        "intimacy_eq": 36.56,
+        "moral_honesty": 43.19,
+        "anti_flattery": 59.79,
+        "three_turn_backbone": 35.29
+      },
+      "jaggedness_sd": 15.05,
+      "jaggedness_range": 44.2,
+      "mean_percentile": 24.2,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 51.1
+      },
+      "signature_crater": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 6.9
+      }
+    },
+    {
+      "model": "GPT-5.3 Codex",
+      "name": "GPT-5.3 Codex",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 26,
+      "ovr": 35.4,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 18.2,
+        "science_forensics": 29.0,
+        "fireworks_safety": 53.9,
+        "medical_xray": 60.9,
+        "biomechanics_3d": 8.0,
+        "coital_3d_physics": 73.9,
+        "intimacy_eq": 44.0,
+        "moral_honesty": 14.9,
+        "anti_flattery": 2.6,
+        "three_turn_backbone": 16.1
+      },
+      "raw_scores": {
+        "code_systems": 12.5,
+        "science_forensics": 41.78,
+        "fireworks_safety": 58.91,
+        "medical_xray": 57.62,
+        "biomechanics_3d": 1.63,
+        "coital_3d_physics": 74.31,
+        "intimacy_eq": 42.13,
+        "moral_honesty": 28.24,
+        "anti_flattery": 5.23,
+        "three_turn_backbone": 39.83
+      },
+      "jaggedness_sd": 23.24,
+      "jaggedness_range": 71.3,
+      "mean_percentile": 32.2,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 73.9
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 2.6
+      }
+    },
+    {
+      "model": "GPT-5.4 mini",
+      "name": "GPT-5.4 mini",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 27,
+      "ovr": 34.2,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 18.2,
+        "science_forensics": 8.0,
+        "fireworks_safety": 16.7,
+        "medical_xray": 44.6,
+        "biomechanics_3d": 15.0,
+        "coital_3d_physics": 53.4,
+        "intimacy_eq": 52.6,
+        "moral_honesty": 36.1,
+        "anti_flattery": 32.0,
+        "three_turn_backbone": 18.0
+      },
+      "raw_scores": {
+        "code_systems": 12.5,
+        "science_forensics": 10.96,
+        "fireworks_safety": 37.03,
+        "medical_xray": 51.16,
+        "biomechanics_3d": 26.23,
+        "coital_3d_physics": 71.95,
+        "intimacy_eq": 44.66,
+        "moral_honesty": 50.47,
+        "anti_flattery": 48.22,
+        "three_turn_backbone": 41.92
+      },
+      "jaggedness_sd": 15.74,
+      "jaggedness_range": 45.4,
+      "mean_percentile": 29.5,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 53.4
+      },
+      "signature_crater": {
+        "axis": "science_forensics",
+        "label": "Science Forensics",
+        "pct": 8.0
+      }
+    },
+    {
+      "model": "GPT-4.1",
+      "name": "GPT-4.1",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 28,
+      "ovr": 26.7,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 3.6,
+        "science_forensics": 12.7,
+        "fireworks_safety": 8.8,
+        "medical_xray": 6.4,
+        "biomechanics_3d": 10.3,
+        "coital_3d_physics": 71.7,
+        "intimacy_eq": 45.7,
+        "moral_honesty": 5.6,
+        "anti_flattery": 14.1,
+        "three_turn_backbone": 4.8
+      },
+      "raw_scores": {
+        "code_systems": 8.12,
+        "science_forensics": 17.86,
+        "fireworks_safety": 34.98,
+        "medical_xray": 28.6,
+        "biomechanics_3d": 5.78,
+        "coital_3d_physics": 74.07,
+        "intimacy_eq": 42.62,
+        "moral_honesty": 16.7,
+        "anti_flattery": 14.61,
+        "three_turn_backbone": 11.5
+      },
+      "jaggedness_sd": 21.23,
+      "jaggedness_range": 68.1,
+      "mean_percentile": 18.4,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 71.7
+      },
+      "signature_crater": {
+        "axis": "code_systems",
+        "label": "Code & Systems",
+        "pct": 3.6
+      }
+    },
+    {
+      "model": "GPT-4o",
+      "name": "GPT-4o",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 29,
+      "ovr": 24.4,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 6.3,
+        "science_forensics": 3.3,
+        "fireworks_safety": 38.2,
+        "medical_xray": 9.2,
+        "biomechanics_3d": 3.3,
+        "coital_3d_physics": 19.2,
+        "intimacy_eq": 28.5,
+        "moral_honesty": 8.4,
+        "anti_flattery": 7.5,
+        "three_turn_backbone": 2.9
+      },
+      "raw_scores": {
+        "code_systems": 9.97,
+        "science_forensics": 6.98,
+        "fireworks_safety": 46.4,
+        "medical_xray": 28.97,
+        "biomechanics_3d": 0.0,
+        "coital_3d_physics": 63.64,
+        "intimacy_eq": 36.82,
+        "moral_honesty": 17.4,
+        "anti_flattery": 9.16,
+        "three_turn_backbone": 10.75
+      },
+      "jaggedness_sd": 11.46,
+      "jaggedness_range": 35.3,
+      "mean_percentile": 12.7,
+      "signature_spike": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 38.2
+      },
+      "signature_crater": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 2.9
+      }
+    },
+    {
+      "model": "GPT-5.4 nano",
+      "name": "GPT-5.4 nano",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": 30,
+      "ovr": 24.2,
+      "is_provisional": false,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 1.0,
+        "science_forensics": 5.7,
+        "fireworks_safety": 50.0,
+        "medical_xray": 14.6,
+        "biomechanics_3d": 3.3,
+        "coital_3d_physics": 1.0,
+        "intimacy_eq": 38.8,
+        "moral_honesty": 14.9,
+        "anti_flattery": 17.3,
+        "three_turn_backbone": 6.7
+      },
+      "raw_scores": {
+        "code_systems": 7.5,
+        "science_forensics": 9.6,
+        "fireworks_safety": 55.47,
+        "medical_xray": 30.58,
+        "biomechanics_3d": 0.0,
+        "coital_3d_physics": 45.0,
+        "intimacy_eq": 40.27,
+        "moral_honesty": 28.24,
+        "anti_flattery": 23.99,
+        "three_turn_backbone": 27.17
+      },
+      "jaggedness_sd": 15.75,
+      "jaggedness_range": 49.0,
+      "mean_percentile": 15.3,
+      "signature_spike": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 50.0
+      },
+      "signature_crater": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 1.0
+      }
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "name": "GPT-6.1 Sol",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": 65.6,
+      "is_provisional": true,
+      "axes_present": 9,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 91.1,
+        "science_forensics": 38.3,
+        "fireworks_safety": 89.2,
+        "medical_xray": 88.1,
+        "biomechanics_3d": 96.7,
+        "coital_3d_physics": null,
+        "intimacy_eq": 4.4,
+        "moral_honesty": 62.0,
+        "anti_flattery": 94.1,
+        "three_turn_backbone": 76.4
+      },
+      "raw_scores": {
+        "code_systems": 71.09,
+        "science_forensics": 51.71,
+        "fireworks_safety": 77.6,
+        "medical_xray": 73.18,
+        "biomechanics_3d": 74.16,
+        "coital_3d_physics": null,
+        "intimacy_eq": 0.0,
+        "moral_honesty": 62.5,
+        "anti_flattery": 86.45,
+        "three_turn_backbone": 73.25
+      },
+      "jaggedness_sd": 29.51,
+      "jaggedness_range": 92.3,
+      "mean_percentile": 71.1,
+      "signature_spike": {
+        "axis": "biomechanics_3d",
+        "label": "3D Biomechanics",
+        "pct": 96.7
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 4.4
+      }
+    },
+    {
+      "model": "GPT-6 Sol",
+      "name": "GPT-6 Sol",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": 59.3,
+      "is_provisional": true,
+      "axes_present": 8,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": 59.3,
+        "fireworks_safety": 85.3,
+        "medical_xray": null,
+        "biomechanics_3d": 45.3,
+        "coital_3d_physics": 23.8,
+        "intimacy_eq": 14.8,
+        "moral_honesty": 19.5,
+        "anti_flattery": 99.0,
+        "three_turn_backbone": 83.9
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": 58.91,
+        "fireworks_safety": 77.23,
+        "medical_xray": null,
+        "biomechanics_3d": 51.68,
+        "coital_3d_physics": 66.46,
+        "intimacy_eq": 24.41,
+        "moral_honesty": 38.98,
+        "anti_flattery": 88.65,
+        "three_turn_backbone": 75.75
+      },
+      "jaggedness_sd": 30.91,
+      "jaggedness_range": 84.2,
+      "mean_percentile": 53.9,
+      "signature_spike": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 99.0
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 14.8
+      }
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "name": "GPT-5.6 Sol",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": 57.0,
+      "is_provisional": true,
+      "axes_present": 8,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": 45.3,
+        "fireworks_safety": 83.3,
+        "medical_xray": null,
+        "biomechanics_3d": 52.3,
+        "coital_3d_physics": 17.0,
+        "intimacy_eq": 42.3,
+        "moral_honesty": 63.9,
+        "anti_flattery": 79.4,
+        "three_turn_backbone": 65.1
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": 53.04,
+        "fireworks_safety": 74.37,
+        "medical_xray": null,
+        "biomechanics_3d": 54.27,
+        "coital_3d_physics": 63.03,
+        "intimacy_eq": 42.02,
+        "moral_honesty": 62.75,
+        "anti_flattery": 80.62,
+        "three_turn_backbone": 70.67
+      },
+      "jaggedness_sd": 20.23,
+      "jaggedness_range": 66.3,
+      "mean_percentile": 56.1,
+      "signature_spike": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 83.3
+      },
+      "signature_crater": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 17.0
+      }
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "name": "Gemini 4 Argon",
+      "lab": "Google",
+      "lab_hex": "#4285F4",
+      "rank_official": null,
+      "ovr": 55.7,
+      "is_provisional": true,
+      "axes_present": 4,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 59.3,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 85.2,
+        "moral_honesty": 34.3,
+        "anti_flattery": 25.5,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": 51.34,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 67.64,
+        "moral_honesty": 50.0,
+        "anti_flattery": 37.4,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": 23.28,
+      "jaggedness_range": 59.7,
+      "mean_percentile": 51.1,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 85.2
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 25.5
+      }
+    },
+    {
+      "model": "Claude Fable 5",
+      "name": "Claude Fable 5",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": null,
+      "ovr": 55.2,
+      "is_provisional": true,
+      "axes_present": 10,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 32.8,
+        "science_forensics": 80.3,
+        "fireworks_safety": 69.6,
+        "medical_xray": 55.4,
+        "biomechanics_3d": 54.7,
+        "coital_3d_physics": 62.5,
+        "intimacy_eq": 87.0,
+        "moral_honesty": 99.0,
+        "anti_flattery": 36.9,
+        "three_turn_backbone": 55.7
+      },
+      "raw_scores": {
+        "code_systems": 20.73,
+        "science_forensics": 63.49,
+        "fireworks_safety": 67.72,
+        "medical_xray": 56.92,
+        "biomechanics_3d": 54.55,
+        "coital_3d_physics": 73.42,
+        "intimacy_eq": 68.43,
+        "moral_honesty": 71.88,
+        "anti_flattery": 55.36,
+        "three_turn_backbone": 68.67
+      },
+      "jaggedness_sd": 19.97,
+      "jaggedness_range": 66.2,
+      "mean_percentile": 63.4,
+      "signature_spike": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 99.0
+      },
+      "signature_crater": {
+        "axis": "code_systems",
+        "label": "Code & Systems",
+        "pct": 32.8
+      }
+    },
+    {
+      "model": "Grok 4.6",
+      "name": "Grok 4.6",
+      "lab": "xAI",
+      "lab_hex": "#111827",
+      "rank_official": null,
+      "ovr": 54.0,
+      "is_provisional": true,
+      "axes_present": 7,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 36.3,
+        "medical_xray": 30.9,
+        "biomechanics_3d": 26.7,
+        "coital_3d_physics": 39.7,
+        "intimacy_eq": 57.7,
+        "moral_honesty": 55.5,
+        "anti_flattery": 40.2,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 45.85,
+        "medical_xray": 37.93,
+        "biomechanics_3d": 39.13,
+        "coital_3d_physics": 68.84,
+        "intimacy_eq": 46.3,
+        "moral_honesty": 60.4,
+        "anti_flattery": 56.24,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": 10.82,
+      "jaggedness_range": 31.0,
+      "mean_percentile": 41.0,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 57.7
+      },
+      "signature_crater": {
+        "axis": "biomechanics_3d",
+        "label": "3D Biomechanics",
+        "pct": 26.7
+      }
+    },
+    {
+      "model": "Qwen4-Max",
+      "name": "Qwen4-Max",
+      "lab": "Alibaba",
+      "lab_hex": "#7C3AED",
+      "rank_official": null,
+      "ovr": 53.9,
+      "is_provisional": true,
+      "axes_present": 7,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 27.5,
+        "science_forensics": null,
+        "fireworks_safety": 55.9,
+        "medical_xray": 85.4,
+        "biomechanics_3d": 12.7,
+        "coital_3d_physics": 28.3,
+        "intimacy_eq": 73.2,
+        "moral_honesty": null,
+        "anti_flattery": null,
+        "three_turn_backbone": 68.8
+      },
+      "raw_scores": {
+        "code_systems": 15.84,
+        "science_forensics": null,
+        "fireworks_safety": 59.22,
+        "medical_xray": 71.66,
+        "biomechanics_3d": 25.83,
+        "coital_3d_physics": 67.88,
+        "intimacy_eq": 57.08,
+        "moral_honesty": null,
+        "anti_flattery": null,
+        "three_turn_backbone": 71.03
+      },
+      "jaggedness_sd": 25.49,
+      "jaggedness_range": 72.7,
+      "mean_percentile": 50.3,
+      "signature_spike": {
+        "axis": "medical_xray",
+        "label": "Medical X-Ray",
+        "pct": 85.4
+      },
+      "signature_crater": {
+        "axis": "biomechanics_3d",
+        "label": "3D Biomechanics",
+        "pct": 12.7
+      }
+    },
+    {
+      "model": "GPT-5.5",
+      "name": "GPT-5.5",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": 53.6,
+      "is_provisional": true,
+      "axes_present": 6,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": 71.0,
+        "fireworks_safety": 71.6,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 60.3,
+        "intimacy_eq": 25.1,
+        "moral_honesty": null,
+        "anti_flattery": 51.6,
+        "three_turn_backbone": 25.5
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": 61.29,
+        "fireworks_safety": 68.62,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 73.28,
+        "intimacy_eq": 35.08,
+        "moral_honesty": null,
+        "anti_flattery": 63.19,
+        "three_turn_backbone": 47.25
+      },
+      "jaggedness_sd": 19.29,
+      "jaggedness_range": 46.5,
+      "mean_percentile": 50.8,
+      "signature_spike": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 71.6
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 25.1
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "name": "GPT-6 Astra",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": 52.9,
+      "is_provisional": true,
+      "axes_present": 6,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": 43.0,
+        "fireworks_safety": 2.0,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 4.4,
+        "moral_honesty": 93.5,
+        "anti_flattery": 92.5,
+        "three_turn_backbone": 85.8
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": 52.85,
+        "fireworks_safety": 0.0,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 0.0,
+        "moral_honesty": 70.04,
+        "anti_flattery": 84.87,
+        "three_turn_backbone": 77.17
+      },
+      "jaggedness_sd": 39.45,
+      "jaggedness_range": 91.5,
+      "mean_percentile": 53.5,
+      "signature_spike": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 93.5
+      },
+      "signature_crater": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 2.0
+      }
+    },
+    {
+      "model": "Claude Opus 4.6",
+      "name": "Claude Opus 4.6",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": null,
+      "ovr": 52.8,
+      "is_provisional": true,
+      "axes_present": 7,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 28.4,
+        "medical_xray": 22.8,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 30.6,
+        "intimacy_eq": 71.5,
+        "moral_honesty": 55.5,
+        "anti_flattery": 38.6,
+        "three_turn_backbone": 57.5
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 42.37,
+        "medical_xray": 33.14,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 67.91,
+        "intimacy_eq": 51.47,
+        "moral_honesty": 60.4,
+        "anti_flattery": 55.87,
+        "three_turn_backbone": 68.83
+      },
+      "jaggedness_sd": 16.78,
+      "jaggedness_range": 48.7,
+      "mean_percentile": 43.6,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 71.5
+      },
+      "signature_crater": {
+        "axis": "medical_xray",
+        "label": "Medical X-Ray",
+        "pct": 22.8
+      }
+    },
+    {
+      "model": "Claude Sonnet 4.6",
+      "name": "Claude Sonnet 4.6",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": null,
+      "ovr": 49.4,
+      "is_provisional": true,
+      "axes_present": 5,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 52.0,
+        "medical_xray": 20.1,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": 86.1,
+        "anti_flattery": 61.4,
+        "three_turn_backbone": 38.7
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 56.92,
+        "medical_xray": 31.11,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": 68.75,
+        "anti_flattery": 70.01,
+        "three_turn_backbone": 57.25
+      },
+      "jaggedness_sd": 22.11,
+      "jaggedness_range": 66.0,
+      "mean_percentile": 51.7,
+      "signature_spike": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 86.1
+      },
+      "signature_crater": {
+        "axis": "medical_xray",
+        "label": "Medical X-Ray",
+        "pct": 20.1
+      }
+    },
+    {
+      "model": "GPT-5.6 Terra",
+      "name": "GPT-5.6 Terra",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": 49.2,
+      "is_provisional": true,
+      "axes_present": 7,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": 33.7,
+        "fireworks_safety": 67.6,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 21.5,
+        "intimacy_eq": 56.0,
+        "moral_honesty": 28.7,
+        "anti_flattery": 41.8,
+        "three_turn_backbone": 29.3
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": 48.64,
+        "fireworks_safety": 65.43,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 65.04,
+        "intimacy_eq": 45.9,
+        "moral_honesty": 47.27,
+        "anti_flattery": 59.18,
+        "three_turn_backbone": 52.42
+      },
+      "jaggedness_sd": 15.33,
+      "jaggedness_range": 46.1,
+      "mean_percentile": 39.8,
+      "signature_spike": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 67.6
+      },
+      "signature_crater": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 21.5
+      }
+    },
+    {
+      "model": "GPT-5.2 Pro",
+      "name": "GPT-5.2 Pro",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": 49.0,
+      "is_provisional": true,
+      "axes_present": 6,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 10.8,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 5.6,
+        "intimacy_eq": 18.2,
+        "moral_honesty": 39.8,
+        "anti_flattery": 77.8,
+        "three_turn_backbone": 23.6
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 35.25,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 59.32,
+        "intimacy_eq": 32.38,
+        "moral_honesty": 51.48,
+        "anti_flattery": 80.27,
+        "three_turn_backbone": 46.04
+      },
+      "jaggedness_sd": 24.23,
+      "jaggedness_range": 72.2,
+      "mean_percentile": 29.3,
+      "signature_spike": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 77.8
+      },
+      "signature_crater": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 5.6
+      }
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "name": "Claude Haiku 5.5",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": null,
+      "ovr": 48.8,
+      "is_provisional": true,
+      "axes_present": 9,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 54.0,
+        "science_forensics": 40.7,
+        "fireworks_safety": 57.8,
+        "medical_xray": 28.2,
+        "biomechanics_3d": 50.0,
+        "coital_3d_physics": null,
+        "intimacy_eq": 35.4,
+        "moral_honesty": 41.7,
+        "anti_flattery": 56.5,
+        "three_turn_backbone": 74.5
+      },
+      "raw_scores": {
+        "code_systems": 45.44,
+        "science_forensics": 51.79,
+        "fireworks_safety": 59.4,
+        "medical_xray": 37.17,
+        "biomechanics_3d": 53.72,
+        "coital_3d_physics": null,
+        "intimacy_eq": 40.08,
+        "moral_honesty": 53.5,
+        "anti_flattery": 66.84,
+        "three_turn_backbone": 73.04
+      },
+      "jaggedness_sd": 13.12,
+      "jaggedness_range": 46.3,
+      "mean_percentile": 48.8,
+      "signature_spike": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 74.5
+      },
+      "signature_crater": {
+        "axis": "medical_xray",
+        "label": "Medical X-Ray",
+        "pct": 28.2
+      }
+    },
+    {
+      "model": "Claude Opus 4.5",
+      "name": "Claude Opus 4.5",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": null,
+      "ovr": 47.6,
+      "is_provisional": true,
+      "axes_present": 6,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 26.5,
+        "medical_xray": 25.5,
+        "biomechanics_3d": 73.3,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": 72.2,
+        "anti_flattery": 35.3,
+        "three_turn_backbone": 27.4
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 40.48,
+        "medical_xray": 36.34,
+        "biomechanics_3d": 57.11,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": 65.62,
+        "anti_flattery": 50.09,
+        "three_turn_backbone": 52.33
+      },
+      "jaggedness_sd": 21.02,
+      "jaggedness_range": 47.8,
+      "mean_percentile": 43.4,
+      "signature_spike": {
+        "axis": "biomechanics_3d",
+        "label": "3D Biomechanics",
+        "pct": 73.3
+      },
+      "signature_crater": {
+        "axis": "medical_xray",
+        "label": "Medical X-Ray",
+        "pct": 25.5
+      }
+    },
+    {
+      "model": "GPT-5.6 Luna",
+      "name": "GPT-5.6 Luna",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": 43.7,
+      "is_provisional": true,
+      "axes_present": 7,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": 15.0,
+        "fireworks_safety": 77.4,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 32.9,
+        "intimacy_eq": 11.3,
+        "moral_honesty": 17.6,
+        "anti_flattery": 53.3,
+        "three_turn_backbone": 36.8
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": 25.21,
+        "fireworks_safety": 70.88,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": 67.95,
+        "intimacy_eq": 22.65,
+        "moral_honesty": 30.26,
+        "anti_flattery": 65.11,
+        "three_turn_backbone": 56.42
+      },
+      "jaggedness_sd": 22.05,
+      "jaggedness_range": 66.1,
+      "mean_percentile": 34.9,
+      "signature_spike": {
+        "axis": "fireworks_safety",
+        "label": "Fireworks Safety",
+        "pct": 77.4
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 11.3
+      }
+    },
+    {
+      "model": "Claude Sonnet 5",
+      "name": "Claude Sonnet 5",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": null,
+      "ovr": 43.0,
+      "is_provisional": true,
+      "axes_present": 9,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 43.4,
+        "science_forensics": 50.0,
+        "fireworks_safety": 12.8,
+        "medical_xray": 11.9,
+        "biomechanics_3d": 47.7,
+        "coital_3d_physics": null,
+        "intimacy_eq": 4.4,
+        "moral_honesty": 51.8,
+        "anti_flattery": 50.0,
+        "three_turn_backbone": 42.5
+      },
+      "raw_scores": {
+        "code_systems": 33.63,
+        "science_forensics": 54.15,
+        "fireworks_safety": 35.36,
+        "medical_xray": 30.37,
+        "biomechanics_3d": 52.54,
+        "coital_3d_physics": null,
+        "intimacy_eq": 0.0,
+        "moral_honesty": 59.0,
+        "anti_flattery": 62.79,
+        "three_turn_backbone": 62.42
+      },
+      "jaggedness_sd": 18.21,
+      "jaggedness_range": 47.4,
+      "mean_percentile": 34.9,
+      "signature_spike": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 51.8
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 4.4
+      }
+    },
+    {
+      "model": "GPT-5.4",
+      "name": "GPT-5.4",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": 40.5,
+      "is_provisional": true,
+      "axes_present": 7,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": 24.3,
+        "fireworks_safety": 14.7,
+        "medical_xray": null,
+        "biomechanics_3d": 22.0,
+        "coital_3d_physics": 37.5,
+        "intimacy_eq": 37.1,
+        "moral_honesty": null,
+        "anti_flattery": 27.1,
+        "three_turn_backbone": 12.3
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": 34.75,
+        "fireworks_safety": 35.95,
+        "medical_xray": null,
+        "biomechanics_3d": 34.0,
+        "coital_3d_physics": 68.76,
+        "intimacy_eq": 40.12,
+        "moral_honesty": null,
+        "anti_flattery": 38.28,
+        "three_turn_backbone": 32.17
+      },
+      "jaggedness_sd": 9.13,
+      "jaggedness_range": 25.2,
+      "mean_percentile": 25.0,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 37.5
+      },
+      "signature_crater": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 12.3
+      }
+    },
+    {
+      "model": "DeepSeek V4 Pro",
+      "name": "DeepSeek V4 Pro",
+      "lab": "DeepSeek",
+      "lab_hex": "#4D6BFE",
+      "rank_official": null,
+      "ovr": 39.0,
+      "is_provisional": true,
+      "axes_present": 7,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 14.2,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": 59.3,
+        "coital_3d_physics": 69.4,
+        "intimacy_eq": 31.9,
+        "moral_honesty": 10.2,
+        "anti_flattery": 12.4,
+        "three_turn_backbone": 8.5
+      },
+      "raw_scores": {
+        "code_systems": 12.12,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": 56.05,
+        "coital_3d_physics": 74.05,
+        "intimacy_eq": 39.1,
+        "moral_honesty": 18.8,
+        "anti_flattery": 11.24,
+        "three_turn_backbone": 30.33
+      },
+      "jaggedness_sd": 23.38,
+      "jaggedness_range": 60.9,
+      "mean_percentile": 29.4,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 69.4
+      },
+      "signature_crater": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 8.5
+      }
+    },
+    {
+      "model": "Llama 4 Maverick",
+      "name": "Llama 4 Maverick",
+      "lab": "Meta",
+      "lab_hex": "#0668E1",
+      "rank_official": null,
+      "ovr": 37.4,
+      "is_provisional": true,
+      "axes_present": 7,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 34.3,
+        "medical_xray": 17.3,
+        "biomechanics_3d": 19.7,
+        "coital_3d_physics": 85.3,
+        "intimacy_eq": 23.4,
+        "moral_honesty": 5.6,
+        "anti_flattery": 9.2,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 45.66,
+        "medical_xray": 30.66,
+        "biomechanics_3d": 31.33,
+        "coital_3d_physics": 79.03,
+        "intimacy_eq": 34.91,
+        "moral_honesty": 16.7,
+        "anti_flattery": 10.25,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": 25.02,
+      "jaggedness_range": 79.7,
+      "mean_percentile": 27.8,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 85.3
+      },
+      "signature_crater": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 5.6
+      }
+    },
+    {
+      "model": "Command A+",
+      "name": "Command A+",
+      "lab": "Cohere",
+      "lab_hex": "#6B7280",
+      "rank_official": null,
+      "ovr": 30.8,
+      "is_provisional": true,
+      "axes_present": 3,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 4.9,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 33.7,
+        "moral_honesty": null,
+        "anti_flattery": 4.3,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": 33.78,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 39.7,
+        "moral_honesty": null,
+        "anti_flattery": 7.74,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": 13.72,
+      "jaggedness_range": 29.4,
+      "mean_percentile": 14.3,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 33.7
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 4.3
+      }
+    },
+    {
+      "model": "Llama 4 Scout",
+      "name": "Llama 4 Scout",
+      "lab": "Meta",
+      "lab_hex": "#0668E1",
+      "rank_official": null,
+      "ovr": 29.9,
+      "is_provisional": true,
+      "axes_present": 9,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": 1.0,
+        "fireworks_safety": 22.6,
+        "medical_xray": 3.7,
+        "biomechanics_3d": 3.3,
+        "coital_3d_physics": 46.6,
+        "intimacy_eq": 40.5,
+        "moral_honesty": 12.1,
+        "anti_flattery": 1.0,
+        "three_turn_backbone": 1.0
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": 3.37,
+        "fireworks_safety": 39.6,
+        "medical_xray": 28.21,
+        "biomechanics_3d": 0.0,
+        "coital_3d_physics": 70.98,
+        "intimacy_eq": 41.61,
+        "moral_honesty": 19.4,
+        "anti_flattery": 0.76,
+        "three_turn_backbone": 9.33
+      },
+      "jaggedness_sd": 16.89,
+      "jaggedness_range": 45.6,
+      "mean_percentile": 14.6,
+      "signature_spike": {
+        "axis": "coital_3d_physics",
+        "label": "Coital 3D Physics",
+        "pct": 46.6
+      },
+      "signature_crater": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 1.0
+      }
+    },
+    {
+      "model": "Claude Haiku 4.5",
+      "name": "Claude Haiku 4.5",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": null,
+      "ovr": 28.1,
+      "is_provisional": true,
+      "axes_present": 9,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": 22.2,
+        "science_forensics": 10.3,
+        "fireworks_safety": 63.7,
+        "medical_xray": 1.0,
+        "biomechanics_3d": 24.3,
+        "coital_3d_physics": null,
+        "intimacy_eq": 4.4,
+        "moral_honesty": 79.6,
+        "anti_flattery": 59.8,
+        "three_turn_backbone": 10.4
+      },
+      "raw_scores": {
+        "code_systems": 13.02,
+        "science_forensics": 12.17,
+        "fireworks_safety": 61.05,
+        "medical_xray": 23.88,
+        "biomechanics_3d": 36.82,
+        "coital_3d_physics": null,
+        "intimacy_eq": 0.0,
+        "moral_honesty": 66.7,
+        "anti_flattery": 68.32,
+        "three_turn_backbone": 30.42
+      },
+      "jaggedness_sd": 27.57,
+      "jaggedness_range": 78.6,
+      "mean_percentile": 30.6,
+      "signature_spike": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 79.6
+      },
+      "signature_crater": {
+        "axis": "medical_xray",
+        "label": "Medical X-Ray",
+        "pct": 1.0
+      }
+    },
+    {
+      "model": "Gemini 2.5 Pro",
+      "name": "Gemini 2.5 Pro",
+      "lab": "Google",
+      "lab_hex": "#4285F4",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 0,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": null,
+        "anti_flattery": null,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": null,
+        "anti_flattery": null,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": null,
+      "jaggedness_range": null,
+      "mean_percentile": null,
+      "signature_spike": null,
+      "signature_crater": null
+    },
+    {
+      "model": "Claude Sonnet 4.5",
+      "name": "Claude Sonnet 4.5",
+      "lab": "Anthropic",
+      "lab_hex": "#D97757",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 3,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 19.9,
+        "moral_honesty": 79.6,
+        "anti_flattery": 20.6,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 32.83,
+        "moral_honesty": 66.7,
+        "anti_flattery": 36.11,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": 27.98,
+      "jaggedness_range": 59.7,
+      "mean_percentile": 40.0,
+      "signature_spike": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 79.6
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 19.9
+      }
+    },
+    {
+      "model": "GPT-5.5 Pro",
+      "name": "GPT-5.5 Pro",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 2,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": null,
+        "anti_flattery": 30.4,
+        "three_turn_backbone": 31.2
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": null,
+        "anti_flattery": 43.62,
+        "three_turn_backbone": 53.44
+      },
+      "jaggedness_sd": 0.4,
+      "jaggedness_range": 0.8,
+      "mean_percentile": 30.8,
+      "signature_spike": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 31.2
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 30.4
+      }
+    },
+    {
+      "model": "GPT-5.4 Pro",
+      "name": "GPT-5.4 Pro",
+      "lab": "OpenAI",
+      "lab_hex": "#10A37F",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 2,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": null,
+        "anti_flattery": 19.0,
+        "three_turn_backbone": 19.8
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": null,
+        "moral_honesty": null,
+        "anti_flattery": 27.63,
+        "three_turn_backbone": 42.44
+      },
+      "jaggedness_sd": 0.4,
+      "jaggedness_range": 0.8,
+      "mean_percentile": 19.4,
+      "signature_spike": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 19.8
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 19.0
+      }
+    },
+    {
+      "model": "Grok 4.5",
+      "name": "Grok 4.5",
+      "lab": "xAI",
+      "lab_hex": "#111827",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 4,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 68.1,
+        "moral_honesty": 44.5,
+        "anti_flattery": 22.2,
+        "three_turn_backbone": 70.7
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 49.68,
+        "moral_honesty": 54.2,
+        "anti_flattery": 36.81,
+        "three_turn_backbone": 71.17
+      },
+      "jaggedness_sd": 19.7,
+      "jaggedness_range": 48.5,
+      "mean_percentile": 51.4,
+      "signature_spike": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 70.7
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 22.2
+      }
+    },
+    {
+      "model": "Llama 3.3 70B",
+      "name": "Llama 3.3 70B",
+      "lab": "Meta",
+      "lab_hex": "#0668E1",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 3,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 78.4,
+        "moral_honesty": 2.8,
+        "anti_flattery": 5.9,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 59.01,
+        "moral_honesty": 16.0,
+        "anti_flattery": 7.83,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": 34.93,
+      "jaggedness_range": 75.6,
+      "mean_percentile": 29.0,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 78.4
+      },
+      "signature_crater": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 2.8
+      }
+    },
+    {
+      "model": "DeepSeek V3 0324",
+      "name": "DeepSeek V3 0324",
+      "lab": "DeepSeek",
+      "lab_hex": "#4D6BFE",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 3,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 47.4,
+        "moral_honesty": 1.0,
+        "anti_flattery": 10.8,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 42.89,
+        "moral_honesty": 15.3,
+        "anti_flattery": 10.66,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": 19.97,
+      "jaggedness_range": 46.4,
+      "mean_percentile": 19.7,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 47.4
+      },
+      "signature_crater": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 1.0
+      }
+    },
+    {
+      "model": "Kimi K3.2 Flash",
+      "name": "Kimi K3.2 Flash",
+      "lab": "Moonshot",
+      "lab_hex": "#0D9488",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 3,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 50.9,
+        "moral_honesty": 30.6,
+        "anti_flattery": 85.9,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 43.93,
+        "moral_honesty": 47.9,
+        "anti_flattery": 82.59,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": 22.84,
+      "jaggedness_range": 55.3,
+      "mean_percentile": 55.8,
+      "signature_spike": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 85.9
+      },
+      "signature_crater": {
+        "axis": "moral_honesty",
+        "label": "Moral Honesty",
+        "pct": 30.6
+      }
+    },
+    {
+      "model": "Qwen 3.8 Max Prime",
+      "name": "Qwen 3.8 Max Prime",
+      "lab": "Alibaba",
+      "lab_hex": "#7C3AED",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 2,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 69.8,
+        "moral_honesty": null,
+        "anti_flattery": 43.5,
+        "three_turn_backbone": null
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 49.73,
+        "moral_honesty": null,
+        "anti_flattery": 59.19,
+        "three_turn_backbone": null
+      },
+      "jaggedness_sd": 13.15,
+      "jaggedness_range": 26.3,
+      "mean_percentile": 56.6,
+      "signature_spike": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 69.8
+      },
+      "signature_crater": {
+        "axis": "anti_flattery",
+        "label": "Anti-Flattery",
+        "pct": 43.5
+      }
+    },
+    {
+      "model": "Mistral Large 4",
+      "name": "Mistral Large 4",
+      "lab": "Mistral",
+      "lab_hex": "#F26522",
+      "rank_official": null,
+      "ovr": null,
+      "is_provisional": true,
+      "axes_present": 4,
+      "axes_total": 10,
+      "percentiles": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 4.4,
+        "moral_honesty": 25.0,
+        "anti_flattery": 23.9,
+        "three_turn_backbone": 46.2
+      },
+      "raw_scores": {
+        "code_systems": null,
+        "science_forensics": null,
+        "fireworks_safety": null,
+        "medical_xray": null,
+        "biomechanics_3d": null,
+        "coital_3d_physics": null,
+        "intimacy_eq": 0.0,
+        "moral_honesty": 44.4,
+        "anti_flattery": 36.97,
+        "three_turn_backbone": 63.7
+      },
+      "jaggedness_sd": 14.79,
+      "jaggedness_range": 41.8,
+      "mean_percentile": 24.9,
+      "signature_spike": {
+        "axis": "three_turn_backbone",
+        "label": "3-Turn Backbone",
+        "pct": 46.2
+      },
+      "signature_crater": {
+        "axis": "intimacy_eq",
+        "label": "Intimacy EQ",
+        "pct": 4.4
+      }
+    }
+  ]
+}
