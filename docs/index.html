@@ -435,6 +435,11 @@
       background: var(--surface); color: var(--ink);
       box-shadow: 0 1px 3px rgba(15, 23, 42, .10);
     }
+    #drawerRadarBox h3 { font-size: 14px; margin: 14px 0 8px; }
+    #drawerRadarBox h4 {
+      display: flex; justify-content: space-between; font-size: 12.5px;
+      margin: 10px 0 7px; padding-bottom: 4px; border-bottom: 1px solid var(--line);
+    }
     .stat-row {
       display: grid; grid-template-columns: 165px 1fr 44px; align-items: center; gap: 10px;
       margin-bottom: 7px; font-size: 12.5px;
@@ -804,7 +809,7 @@ const state = {
   weightPreset: "equal",
   weights: { ...WEIGHT_PRESETS.equal },
   openModel: null,
-  radarMode: "10jagged",
+  radarMode: "6spoke",
 };
 
 const SPOKES = M.spokes;
@@ -1939,8 +1944,7 @@ function drawJagged10RadarSvg(r) {
 
   const c = (r.lab === "xAI" && state.theme === "dark") ? "#E2E8F0" : r.lab_hex;
   const pctVals = JAGGED_10_AXES.map(ax => JAGGED_PCTS[ax.id][r.model] ?? null);
-  const presentVals = pctVals.filter(v => v != null);
-  const allPresent = presentVals.length === N;
+  const allPresent = pctVals.every(v => v != null);
 
   let dataShape = "";
   if (allPresent) {
@@ -1963,20 +1967,44 @@ function drawJagged10RadarSvg(r) {
     const ax = JAGGED_10_AXES[i];
     const rv = (ax.bench && r.benchmarks) ? r.benchmarks[ax.bench] : null;
     const [dx, dy] = pt(i, pv);
-    const tip = `${ax.label}: ${pv.toFixed(1)}th pct${rv != null ? ` (raw ${Number(rv).toFixed(1)})` : " (IQ-orthogonal style)"}`;
+    const tip = `${ax.label}: ${pv.toFixed(1)}th pct${rv != null ? ` (raw ${Number(rv).toFixed(1)})` : ""}`;
     return `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.4" fill="${c}" stroke="var(--surface)" stroke-width="1.2" data-tip="${tip}"/>`;
   }).join("");
 
-  let jagLine = "IQ-Orthogonal v2 Percentile (1-99)";
-  if (presentVals.length >= 2) {
-    const meanP = presentVals.reduce((a, b) => a + b, 0) / presentVals.length;
-    const sd = Math.sqrt(presentVals.reduce((a, b) => a + (b - meanP) ** 2, 0) / presentVals.length);
-    const rng = Math.max(...presentVals) - Math.min(...presentVals);
-    jagLine += ` · Jaggedness SD ${sd.toFixed(1)} (${rng.toFixed(0)}-pt spread)`;
-  }
+  return `<div class="radar-wrap"><svg viewBox="0 0 340 296" width="340" height="296" role="img" aria-label="10-axis style fingerprint for ${r.model}">${rings}${medPoly}${axesSvg}${dataShape}${dots}</svg></div>
+    <div class="note" style="text-align:center;margin-top:-6px">Writing-style &amp; capability shape (1-99 percentile, NOT an IQ score; longer frontier answers pinch Concise &amp; No Bullet Wall). Dashed: median.</div>`;
+}
 
-  return `<div class="radar-wrap"><svg viewBox="0 0 340 296" width="340" height="296" role="img" aria-label="10-axis jagged percentile radar for ${r.model}">${rings}${medPoly}${axesSvg}${dataShape}${dots}</svg></div>
-    <div class="note" style="text-align:center;margin-top:-6px">${jagLine} · Dashed: median${allPresent ? "" : " · Missing left open"}</div>`;
+function drawStatRow(label, value, tip, color) {
+  return `<div class="stat-row" data-tip="${tip}">
+    <span>${label}</span>
+    <div class="stat-track"><div class="stat-fill" style="width:${value ?? 0}%;background:${color}"></div></div>
+    <b style="text-align:right;color:${color}">${value != null ? value.toFixed(1) : "--"}</b>
+  </div>`;
+}
+
+function drawAreaBreakdown(r) {
+  const bars = SPOKES.map(s => {
+    const value = r.spokes[s.id];
+    const label = `${s.standard_label} <span class="note">(${r.spoke_coverage[s.id]})</span>`;
+    return drawStatRow(label, value, s.description, scoreCol(value));
+  }).join("");
+  return `<h3>6-Area Breakdown</h3>${bars}`;
+}
+
+function drawFingerprintBreakdown(r) {
+  const group = (hemi, title) => {
+    const axes = JAGGED_10_AXES.filter(ax => ax.hemi === hemi);
+    const bars = axes.map(ax => {
+      const value = JAGGED_PCTS[ax.id][r.model];
+      const tip = `${ax.short}: ${value == null ? "Not available" : "percentile " + value.toFixed(1)}`;
+      return drawStatRow(ax.label, value, tip, value == null ? "var(--muted)" : "var(--accent)");
+    }).join("");
+    return `<h4>${title} (${axes.length} axes)<span class="note">Percentile</span></h4>${bars}`;
+  };
+  return `<h3>10-Axis Style &amp; Capability Breakdown</h3>
+    ${group("capability", "Capability")}
+    ${group("style_orthogonal", "Writing-Style")}`;
 }
 
 function drawRadarBlock(r) {
@@ -1985,10 +2013,11 @@ function drawRadarBlock(r) {
     <div class="radar-toggle-row">
       <div class="radar-toggle" role="tablist" aria-label="Radar mode">
         <button type="button" class="radar-toggle-btn${!isJagged ? " active" : ""}" data-rmode="6spoke" aria-selected="${!isJagged}">6-Spoke OVR</button>
-        <button type="button" class="radar-toggle-btn${isJagged ? " active" : ""}" data-rmode="10jagged" aria-selected="${isJagged}">10-Axis Jagged (%)</button>
+        <button type="button" class="radar-toggle-btn${isJagged ? " active" : ""}" data-rmode="10jagged" aria-selected="${isJagged}">Style Fingerprint (10-Axis)</button>
       </div>
     </div>
     ${isJagged ? drawJagged10RadarSvg(r) : drawRadarSvg(r)}
+    ${isJagged ? drawFingerprintBreakdown(r) : drawAreaBreakdown(r)}
   </div>`;
 }
 
@@ -2089,15 +2118,6 @@ function openProfile(modelName, returnEl, pushHash = true, navDir = 0) {
 
   const g = GUARDRAILS.find(x => x.model === modelName);
   const mRecs = RECEIPTS.filter(x => x.model === modelName);
-  const bars = SPOKES.map(s => {
-    const v = r.spokes[s.id];
-    const cov = r.spoke_coverage[s.id];
-    return `<div class="stat-row" data-tip="${s.description}">
-      <span>${s.standard_label} <span class="note">(${cov})</span></span>
-      <div class="stat-track"><div class="stat-fill" style="width:${v ?? 0}%;background:${scoreCol(v)}"></div></div>
-      <b style="text-align:right;color:${scoreCol(v)}">${v != null ? v.toFixed(1) : "--"}</b>
-    </div>`;
-  }).join("");
 
   const benchRows = SCORED_BENCHMARKS.map(b => {
     const v = r.benchmarks[b.id];
@@ -2172,7 +2192,6 @@ function openProfile(modelName, returnEl, pushHash = true, navDir = 0) {
     ${fullCovDriftNote}
     ${tooFewNote}
     ${drawRadarBlock(r)}
-    <div><h3 style="font-size:14px;margin-bottom:8px">6-Area Breakdown</h3>${bars}</div>
     ${guardLine}
     ${trailerDrawerHtml}
     ${mRecs.length ? `<div><h3 style="font-size:14px;margin-bottom:6px">Verified Receipts</h3><ul class="bullet-list">${mRecs.map(rc => `<li style="font-size:12.5px"><b>${rc.title} (${rc.bench}):</b> ${rc.text}</li>`).join("")}</ul></div>` : ""}
