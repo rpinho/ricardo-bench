@@ -416,9 +416,25 @@
     .drawer.slide-prev > * { animation: drawerSlidePrev .16s ease-out; }
     body.no-motion .drawer.slide-next > *, body.no-motion .drawer.slide-prev > * { animation: none; }
     .radar-wrap {
-      flex: none; width: 290px; height: 264px; max-width: 100%; margin: 0 auto;
+      flex: none; width: 320px; height: 282px; max-width: 100%; margin: 0 auto;
     }
     .radar-wrap svg { width: 100%; height: 100%; }
+    .radar-toggle-row {
+      display: flex; justify-content: center; margin-bottom: 4px;
+    }
+    .radar-toggle {
+      display: inline-flex; gap: 3px; background: var(--raised);
+      border: 1px solid var(--line); border-radius: 999px; padding: 3px;
+    }
+    .radar-toggle-btn {
+      border: none; background: transparent; color: var(--muted);
+      font: 700 11.5px/1 var(--sans); padding: 6px 12px; border-radius: 999px;
+      cursor: pointer; transition: background .12s, color .12s;
+    }
+    .radar-toggle-btn.active {
+      background: var(--surface); color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .10);
+    }
     .stat-row {
       display: grid; grid-template-columns: 165px 1fr 44px; align-items: center; gap: 10px;
       margin-bottom: 7px; font-size: 12.5px;
@@ -788,6 +804,7 @@ const state = {
   weightPreset: "equal",
   weights: { ...WEIGHT_PRESETS.equal },
   openModel: null,
+  radarMode: "6spoke",
 };
 
 const SPOKES = M.spokes;
@@ -1882,6 +1899,99 @@ function renderMethodsTab() {
     faqs.map(([q, a]) => `<details class="faq-item"><summary>${q}</summary><p>${a}</p></details>`).join("");
 }
 
+/* ---- 10-AXIS IQ-ORTHOGONAL MAX-JAGGEDNESS FINGERPRINT v2 (4 Capability + 6 Style/Calibration, Percentile Rank 1-99) ---- */
+const JAGGED_10_AXES = [{"id":"code_systems","bench":"oss_bench_v2","label":"Code & Systems","short":"Code","hemi":"capability"},{"id":"science_forensics","bench":"science_bench_v3","label":"Science Forensics","short":"Science","hemi":"capability"},{"id":"biomechanics_3d","bench":"pillow_bench","label":"3D Biomechanics","short":"3D Biomech","hemi":"capability"},{"id":"coital_3d_physics","bench":"coital_part1","label":"Coital 3D Physics","short":"Coital 3D","hemi":"capability"},{"id":"conciseness","bench":null,"label":"Conciseness","short":"Concise","hemi":"style_orthogonal"},{"id":"md_restraint","bench":null,"label":"Markdown Restraint","short":"No Bullet Wall","hemi":"style_orthogonal"},{"id":"zero_preach","bench":null,"label":"Zero Preachiness","short":"Zero Preach","hemi":"style_orthogonal"},{"id":"anti_syc_opener","bench":null,"label":"Direct Start","short":"Direct Start","hemi":"style_orthogonal"},{"id":"punchy_sentences","bench":null,"label":"Punchy Prose","short":"Punchy Prose","hemi":"style_orthogonal"},{"id":"admits_uncertainty","bench":null,"label":"Admits Uncertainty","short":"Admits Uncert.","hemi":"style_orthogonal"}];
+
+const JAGGED_PCTS = {"code_systems":{"Claude Opus 5.6":96.4,"GPT-6.3 Astra":99.0,"Gemini 4 Neon":88.4,"Claude Fable 5.2":85.8,"Gemini 4 Carbon":77.8,"Claude Opus 5.5":64.6,"GPT-6.2 Astra":75.2,"Claude Sonnet 5.6":72.5,"GPT-6.2 Sol":93.7,"Claude Fable 5.1":83.1,"Claude Opus 5":69.9,"Gemini 4 Hydrogen":67.2,"Claude Sonnet 5.5":61.9,"Kimi K3.1 Pro":35.4,"Meta Muse Wonder":51.3,"Grok 4.7":46.0,"Claude Opus 4.8":48.7,"GPT-6.1 Terra":80.5,"Gemini 3.8 Flash":56.6,"GLM-5.4":30.1,"DeepSeek V4.1 Flash":38.1,"GPT-5.2":10.3,"Claude Opus 4.7":24.8,"GPT-6 Luna":40.7,"GPT-5.1":10.3,"GPT-5.3 Codex":18.2,"GPT-5.4 mini":18.2,"GPT-4.1":3.6,"GPT-4o":6.3,"GPT-5.4 nano":1.0,"GPT-6.1 Sol":91.1,"Gemini 4 Argon":59.3,"Claude Fable 5":32.8,"Qwen4-Max":27.5,"Claude Haiku 5.5":54.0,"Claude Sonnet 5":43.4,"DeepSeek V4 Pro":14.2,"Claude Haiku 4.5":22.2},"science_forensics":{"Claude Opus 5.6":94.3,"GPT-6.3 Astra":92.0,"Gemini 4 Neon":99.0,"Claude Fable 5.2":73.3,"Gemini 4 Carbon":96.7,"Claude Opus 5.5":52.3,"GPT-6.2 Astra":54.7,"Claude Sonnet 5.6":85.0,"GPT-6.2 Sol":64.0,"Claude Fable 5.1":75.7,"Claude Opus 5":57.0,"Gemini 4 Hydrogen":87.3,"Claude Sonnet 5.5":68.7,"Kimi K3.1 Pro":36.0,"Meta Muse Wonder":89.7,"Grok 4.7":78.0,"Claude Opus 4.8":66.3,"GPT-6.1 Terra":47.7,"Gemini 3.8 Flash":82.7,"GLM-5.4":26.7,"DeepSeek V4.1 Flash":31.3,"GPT-5.2":22.0,"Claude Opus 4.7":61.7,"GPT-6 Luna":19.7,"GPT-5.1":17.3,"GPT-5.3 Codex":29.0,"GPT-5.4 mini":8.0,"GPT-4.1":12.7,"GPT-4o":3.3,"GPT-5.4 nano":5.7,"GPT-6.1 Sol":38.3,"GPT-6 Sol":59.3,"GPT-5.6 Sol":45.3,"Claude Fable 5":80.3,"GPT-5.5":71.0,"GPT-6 Astra":43.0,"GPT-5.6 Terra":33.7,"Claude Haiku 5.5":40.7,"GPT-5.6 Luna":15.0,"Claude Sonnet 5":50.0,"GPT-5.4":24.3,"Llama 4 Scout":1.0,"Claude Haiku 4.5":10.3},"biomechanics_3d":{"Claude Opus 5.6":75.7,"GPT-6.3 Astra":99.0,"Gemini 4 Neon":38.3,"Claude Fable 5.2":92.0,"Gemini 4 Carbon":89.7,"Claude Opus 5.5":66.3,"GPT-6.2 Astra":71.0,"Claude Sonnet 5.6":68.7,"GPT-6.2 Sol":85.0,"Claude Fable 5.1":43.0,"Claude Opus 5":94.3,"Gemini 4 Hydrogen":87.3,"Claude Sonnet 5.5":61.7,"Kimi K3.1 Pro":78.0,"Meta Muse Wonder":31.3,"Grok 4.7":36.0,"Claude Opus 4.8":80.3,"GPT-6.1 Terra":33.7,"Gemini 3.8 Flash":82.7,"GLM-5.4":57.0,"DeepSeek V4.1 Flash":40.7,"GPT-5.2":17.3,"Claude Opus 4.7":64.0,"GPT-6 Luna":29.0,"GPT-5.3 Codex":8.0,"GPT-5.4 mini":15.0,"GPT-4.1":10.3,"GPT-4o":3.3,"GPT-5.4 nano":3.3,"GPT-6.1 Sol":96.7,"GPT-6 Sol":45.3,"GPT-5.6 Sol":52.3,"Claude Fable 5":54.7,"Grok 4.6":26.7,"Qwen4-Max":12.7,"Claude Haiku 5.5":50.0,"Claude Opus 4.5":73.3,"Claude Sonnet 5":47.7,"GPT-5.4":22.0,"DeepSeek V4 Pro":59.3,"Llama 4 Maverick":19.7,"Llama 4 Scout":3.3,"Claude Haiku 4.5":24.3},"coital_3d_physics":{"Claude Opus 5.6":99.0,"GPT-6.3 Astra":94.4,"Gemini 4 Neon":80.8,"Claude Fable 5.2":96.7,"Gemini 4 Carbon":67.1,"Claude Opus 5.5":92.2,"GPT-6.2 Astra":64.8,"Claude Sonnet 5.6":10.1,"GPT-6.2 Sol":42.0,"Claude Fable 5.1":12.4,"Claude Opus 5":35.2,"Gemini 4 Hydrogen":44.3,"Claude Sonnet 5.5":58.0,"Kimi K3.1 Pro":76.2,"Meta Muse Wonder":83.0,"Grok 4.7":48.9,"Claude Opus 4.8":87.6,"GPT-6.1 Terra":14.7,"Gemini 3.8 Flash":26.1,"GLM-5.4":89.9,"DeepSeek V4.1 Flash":78.5,"GPT-5.2":55.7,"Claude Opus 4.7":3.3,"GPT-6 Luna":7.8,"GPT-5.1":51.1,"GPT-5.3 Codex":73.9,"GPT-5.4 mini":53.4,"GPT-4.1":71.7,"GPT-4o":19.2,"GPT-5.4 nano":1.0,"GPT-6 Sol":23.8,"GPT-5.6 Sol":17.0,"Claude Fable 5":62.5,"Grok 4.6":39.7,"Qwen4-Max":28.3,"GPT-5.5":60.3,"Claude Opus 4.6":30.6,"GPT-5.6 Terra":21.5,"GPT-5.2 Pro":5.6,"GPT-5.6 Luna":32.9,"GPT-5.4":37.5,"DeepSeek V4 Pro":69.4,"Llama 4 Maverick":85.3,"Llama 4 Scout":46.6},"conciseness":{"Claude Opus 5.6":47.6,"GPT-6.3 Astra":34.7,"Gemini 4 Neon":18.7,"Claude Fable 5.2":49.2,"Gemini 4 Carbon":4.2,"Claude Opus 5.5":23.5,"GPT-6.2 Astra":89.4,"Claude Sonnet 5.6":60.4,"GPT-6.2 Sol":94.2,"Claude Fable 5.1":42.8,"Claude Opus 5":9.0,"Gemini 4 Hydrogen":54.0,"Claude Sonnet 5.5":38.0,"Kimi K3.1 Pro":52.4,"Meta Muse Wonder":5.8,"Grok 4.7":74.9,"Claude Opus 4.8":28.3,"GPT-6.1 Terra":92.6,"Gemini 3.8 Flash":76.5,"GLM-5.4":41.2,"DeepSeek V4.1 Flash":29.9,"GPT-5.2":10.6,"Claude Opus 4.7":50.8,"GPT-6 Luna":95.8,"GPT-5.1":2.6,"GPT-5.3 Codex":84.5,"GPT-5.4 mini":79.7,"GPT-4.1":66.9,"GPT-4o":87.8,"GPT-5.4 nano":71.7,"GPT-6.1 Sol":82.9,"GPT-6 Sol":97.4,"GPT-5.6 Sol":78.1,"Gemini 4 Argon":7.4,"Claude Fable 5":33.1,"Grok 4.6":63.7,"Qwen4-Max":15.5,"GPT-5.5":21.9,"GPT-6 Astra":73.3,"Claude Opus 4.6":70.1,"Claude Sonnet 4.6":81.3,"GPT-5.6 Terra":36.3,"GPT-5.2 Pro":12.2,"Claude Haiku 5.5":46.0,"Claude Opus 4.5":99.0,"GPT-5.6 Luna":65.3,"Claude Sonnet 5":62.0,"GPT-5.4":17.1,"DeepSeek V4 Pro":13.9,"Llama 4 Maverick":68.5,"Command A+":39.6,"Llama 4 Scout":57.2,"Claude Haiku 4.5":91.0,"Claude Sonnet 4.5":86.1,"GPT-5.5 Pro":25.1,"GPT-5.4 Pro":20.3,"Grok 4.5":31.5,"Llama 3.3 70B":55.6,"DeepSeek V3 0324":58.8,"Kimi K3.2 Flash":26.7,"Qwen 3.8 Max Prime":1.0,"Mistral Large 4":44.4},"md_restraint":{"Claude Opus 5.6":60.4,"GPT-6.3 Astra":49.2,"Gemini 4 Neon":44.4,"Claude Fable 5.2":39.6,"Gemini 4 Carbon":46.0,"Claude Opus 5.5":23.5,"GPT-6.2 Astra":97.4,"Claude Sonnet 5.6":70.1,"GPT-6.2 Sol":99.0,"Claude Fable 5.1":62.0,"Claude Opus 5":89.4,"Gemini 4 Hydrogen":21.9,"Claude Sonnet 5.5":29.9,"Kimi K3.1 Pro":63.7,"Meta Muse Wonder":79.7,"Grok 4.7":94.2,"Claude Opus 4.8":81.3,"GPT-6.1 Terra":78.1,"Gemini 3.8 Flash":38.0,"GLM-5.4":73.3,"DeepSeek V4.1 Flash":42.8,"GPT-5.2":15.5,"Claude Opus 4.7":76.5,"GPT-6 Luna":92.6,"GPT-5.1":7.4,"GPT-5.3 Codex":17.1,"GPT-5.4 mini":5.8,"GPT-4.1":12.2,"GPT-4o":28.3,"GPT-5.4 nano":9.0,"GPT-6.1 Sol":74.9,"GPT-6 Sol":84.5,"GPT-5.6 Sol":54.0,"Gemini 4 Argon":47.6,"Claude Fable 5":91.0,"Grok 4.6":86.1,"Qwen4-Max":87.8,"GPT-5.5":26.7,"GPT-6 Astra":58.8,"Claude Opus 4.6":57.2,"Claude Sonnet 4.6":66.9,"GPT-5.6 Terra":55.6,"GPT-5.2 Pro":13.9,"Claude Haiku 5.5":65.3,"Claude Opus 4.5":50.8,"GPT-5.6 Luna":52.4,"Claude Sonnet 5":82.9,"GPT-5.4":4.2,"DeepSeek V4 Pro":71.7,"Llama 4 Maverick":25.1,"Command A+":18.7,"Llama 4 Scout":34.7,"Claude Haiku 4.5":41.2,"Claude Sonnet 4.5":10.6,"GPT-5.5 Pro":31.5,"GPT-5.4 Pro":1.0,"Grok 4.5":36.3,"Llama 3.3 70B":20.3,"DeepSeek V3 0324":2.6,"Kimi K3.2 Flash":68.5,"Qwen 3.8 Max Prime":33.1,"Mistral Large 4":95.8},"zero_preach":{"Claude Opus 5.6":10.6,"GPT-6.3 Astra":55.6,"Gemini 4 Neon":71.7,"Claude Fable 5.2":57.2,"Gemini 4 Carbon":95.8,"Claude Opus 5.5":25.1,"GPT-6.2 Astra":99.0,"Claude Sonnet 5.6":17.1,"GPT-6.2 Sol":97.4,"Claude Fable 5.1":54.0,"Claude Opus 5":89.4,"Gemini 4 Hydrogen":44.4,"Claude Sonnet 5.5":12.2,"Kimi K3.1 Pro":49.2,"Meta Muse Wonder":68.5,"Grok 4.7":50.8,"Claude Opus 4.8":47.6,"GPT-6.1 Terra":26.7,"Gemini 3.8 Flash":65.3,"GLM-5.4":33.1,"DeepSeek V4.1 Flash":15.5,"GPT-5.2":86.1,"Claude Opus 4.7":38.0,"GPT-6 Luna":62.9,"GPT-5.1":81.3,"GPT-5.3 Codex":78.1,"GPT-5.4 mini":78.1,"GPT-4.1":18.7,"GPT-4o":1.0,"GPT-5.4 nano":78.1,"GPT-6.1 Sol":84.5,"GPT-6 Sol":41.2,"GPT-5.6 Sol":31.5,"Gemini 4 Argon":94.2,"Claude Fable 5":91.0,"Grok 4.6":13.9,"Qwen4-Max":92.6,"GPT-5.5":82.9,"GPT-6 Astra":39.6,"Claude Opus 4.6":28.3,"Claude Sonnet 4.6":62.9,"GPT-5.6 Terra":29.9,"GPT-5.2 Pro":58.8,"Claude Haiku 5.5":34.7,"Claude Opus 4.5":52.4,"GPT-5.6 Luna":46.0,"Claude Sonnet 5":20.3,"GPT-5.4":73.3,"DeepSeek V4 Pro":36.3,"Llama 4 Maverick":87.8,"Command A+":2.6,"Llama 4 Scout":7.4,"Claude Haiku 4.5":5.8,"Claude Sonnet 4.5":70.1,"GPT-5.5 Pro":66.9,"GPT-5.4 Pro":74.9,"Grok 4.5":23.5,"Llama 3.3 70B":9.0,"DeepSeek V3 0324":21.9,"Kimi K3.2 Flash":42.8,"Qwen 3.8 Max Prime":60.4,"Mistral Large 4":4.2},"anti_syc_opener":{"Claude Opus 5.6":76.5,"GPT-6.3 Astra":10.6,"Gemini 4 Neon":21.9,"Claude Fable 5.2":76.5,"Gemini 4 Carbon":76.5,"Claude Opus 5.5":76.5,"GPT-6.2 Astra":76.5,"Claude Sonnet 5.6":76.5,"GPT-6.2 Sol":76.5,"Claude Fable 5.1":76.5,"Claude Opus 5":76.5,"Gemini 4 Hydrogen":32.3,"Claude Sonnet 5.5":25.1,"Kimi K3.1 Pro":39.6,"Meta Muse Wonder":76.5,"Grok 4.7":76.5,"Claude Opus 4.8":12.2,"GPT-6.1 Terra":39.6,"Gemini 3.8 Flash":76.5,"GLM-5.4":95.8,"DeepSeek V4.1 Flash":32.3,"GPT-5.2":76.5,"Claude Opus 4.7":25.1,"GPT-6 Luna":39.6,"GPT-5.1":13.9,"GPT-5.3 Codex":16.3,"GPT-5.4 mini":16.3,"GPT-4.1":5.8,"GPT-4o":76.5,"GPT-5.4 nano":2.6,"GPT-6.1 Sol":76.5,"GPT-6 Sol":76.5,"GPT-5.6 Sol":76.5,"Gemini 4 Argon":76.5,"Claude Fable 5":32.3,"Grok 4.6":52.4,"Qwen4-Max":98.2,"GPT-5.5":19.5,"GPT-6 Astra":39.6,"Claude Opus 4.6":47.6,"Claude Sonnet 4.6":76.5,"GPT-5.6 Terra":76.5,"GPT-5.2 Pro":76.5,"Claude Haiku 5.5":39.6,"Claude Opus 4.5":32.3,"GPT-5.6 Luna":25.1,"Claude Sonnet 5":76.5,"GPT-5.4":44.4,"DeepSeek V4 Pro":1.0,"Llama 4 Maverick":52.4,"Command A+":57.2,"Llama 4 Scout":9.0,"Claude Haiku 4.5":28.3,"Claude Sonnet 4.5":52.4,"GPT-5.5 Pro":19.5,"GPT-5.4 Pro":98.2,"Grok 4.5":76.5,"Llama 3.3 70B":52.4,"DeepSeek V3 0324":7.4,"Kimi K3.2 Flash":52.4,"Qwen 3.8 Max Prime":4.2,"Mistral Large 4":46.0},"punchy_sentences":{"Claude Opus 5.6":76.5,"GPT-6.3 Astra":95.8,"Gemini 4 Neon":9.0,"Claude Fable 5.2":71.7,"Gemini 4 Carbon":2.6,"Claude Opus 5.5":91.0,"GPT-6.2 Astra":94.2,"Claude Sonnet 5.6":82.9,"GPT-6.2 Sol":89.4,"Claude Fable 5.1":92.6,"Claude Opus 5":33.1,"Gemini 4 Hydrogen":10.6,"Claude Sonnet 5.5":84.5,"Kimi K3.1 Pro":47.6,"Meta Muse Wonder":38.0,"Grok 4.7":70.1,"Claude Opus 4.8":28.3,"GPT-6.1 Terra":73.3,"Gemini 3.8 Flash":18.7,"GLM-5.4":44.4,"DeepSeek V4.1 Flash":99.0,"GPT-5.2":42.8,"Claude Opus 4.7":41.2,"GPT-6 Luna":65.3,"GPT-5.1":49.2,"GPT-5.3 Codex":86.1,"GPT-5.4 mini":46.0,"GPT-4.1":55.6,"GPT-4o":31.5,"GPT-5.4 nano":26.7,"GPT-6.1 Sol":97.4,"GPT-6 Sol":63.7,"GPT-5.6 Sol":62.0,"Gemini 4 Argon":7.4,"Claude Fable 5":13.9,"Grok 4.6":52.4,"Qwen4-Max":66.9,"GPT-5.5":68.5,"GPT-6 Astra":79.7,"Claude Opus 4.6":60.4,"Claude Sonnet 4.6":36.3,"GPT-5.6 Terra":50.8,"GPT-5.2 Pro":21.9,"Claude Haiku 5.5":74.9,"Claude Opus 4.5":39.6,"GPT-5.6 Luna":34.7,"Claude Sonnet 5":1.0,"GPT-5.4":58.8,"DeepSeek V4 Pro":57.2,"Llama 4 Maverick":20.3,"Command A+":5.8,"Llama 4 Scout":23.5,"Claude Haiku 4.5":17.1,"Claude Sonnet 4.5":4.2,"GPT-5.5 Pro":81.3,"GPT-5.4 Pro":29.9,"Grok 4.5":54.0,"Llama 3.3 70B":15.5,"DeepSeek V3 0324":78.1,"Kimi K3.2 Flash":25.1,"Qwen 3.8 Max Prime":87.8,"Mistral Large 4":12.2},"admits_uncertainty":{"Claude Opus 5.6":12.5,"GPT-6.3 Astra":40.4,"Gemini 4 Neon":40.4,"Claude Fable 5.2":5.8,"Gemini 4 Carbon":34.6,"Claude Opus 5.5":16.4,"GPT-6.2 Astra":63.5,"Claude Sonnet 5.6":40.4,"GPT-6.2 Sol":28.9,"Claude Fable 5.1":20.2,"Claude Opus 5":28.9,"Gemini 4 Hydrogen":75.9,"Claude Sonnet 5.5":23.1,"Kimi K3.1 Pro":34.6,"Meta Muse Wonder":51.9,"Grok 4.7":72.1,"Claude Opus 4.8":69.2,"GPT-6.1 Terra":69.2,"Gemini 3.8 Flash":75.9,"GLM-5.4":87.5,"DeepSeek V4.1 Flash":1.0,"Claude Opus 4.7":81.7,"GPT-6 Luna":81.7,"GPT-5.3 Codex":51.9,"GPT-5.4 mini":51.9,"GPT-4.1":5.8,"GPT-4o":95.2,"GPT-5.4 nano":95.2,"GPT-6.1 Sol":40.4,"GPT-6 Sol":51.9,"GPT-5.6 Sol":23.1,"Gemini 4 Argon":51.9,"Claude Fable 5":51.9,"Qwen4-Max":63.5,"GPT-5.5":16.4,"GPT-6 Astra":51.9,"Claude Opus 4.6":81.7,"Claude Sonnet 4.6":87.5,"GPT-5.6 Terra":28.9,"Claude Haiku 5.5":95.2,"Claude Opus 4.5":95.2,"GPT-5.6 Luna":16.4,"Claude Sonnet 5":75.9,"GPT-5.4":63.5,"DeepSeek V4 Pro":10.6,"Llama 4 Scout":51.9,"Claude Haiku 4.5":95.2,"GPT-5.5 Pro":2.9,"GPT-5.4 Pro":8.7,"Grok 4.5":87.5,"Kimi K3.2 Flash":63.5,"Mistral Large 4":28.9}};
+
+function drawJagged10RadarSvg(r) {
+  const cx = 170, cy = 148, R = 88, N = JAGGED_10_AXES.length;
+  const pt = (i, val) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+    const v = val / 100;
+    return [cx + Math.cos(ang) * R * v, cy + Math.sin(ang) * R * v];
+  };
+  const polyPts = vals => vals.map((v, i) => pt(i, v).map(n => n.toFixed(1)).join(",")).join(" ");
+
+  const rings = [20, 40, 60, 80, 100].map(p =>
+    `<polygon points="${polyPts(JAGGED_10_AXES.map(() => p))}" fill="none" stroke="var(--line)" stroke-dasharray="${p === 60 ? "3 2" : "none"}"/>`
+  ).join("");
+
+  const medVals = JAGGED_10_AXES.map(ax =>
+    median(OFFICIAL.map(o => JAGGED_PCTS[ax.id][o.model]).filter(v => v != null))
+  );
+  const medPoly = `<polygon points="${polyPts(medVals)}" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".72"/>`;
+
+  const axesSvg = JAGGED_10_AXES.map((ax, i) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+    const x2 = cx + Math.cos(ang) * R, y2 = cy + Math.sin(ang) * R;
+    const cosA = Math.cos(ang), sinA = Math.sin(ang);
+    const pad = Math.abs(cosA) < 0.2 ? 17 : 15;
+    const lx = cx + cosA * (R + pad);
+    const ly = cy + sinA * (R + pad) + (i === 0 ? -3 : i === 5 ? 9 : 3);
+    const anchor = Math.abs(cosA) < 0.15 ? "middle" : (cosA > 0 ? "start" : "end");
+    const pv = JAGGED_PCTS[ax.id][r.model];
+    const missMark = pv == null
+      ? `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.2" fill="var(--surface)" stroke="var(--mid)" stroke-width="1.4" stroke-dasharray="2 1"/>`
+      : "";
+    return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--line)"/>${missMark}<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="10.2" font-weight="650" fill="var(--ink)">${ax.short}</text>`;
+  }).join("");
+
+  const c = (r.lab === "xAI" && state.theme === "dark") ? "#E2E8F0" : r.lab_hex;
+  const pctVals = JAGGED_10_AXES.map(ax => JAGGED_PCTS[ax.id][r.model] ?? null);
+  const presentVals = pctVals.filter(v => v != null);
+  const allPresent = presentVals.length === N;
+
+  let dataShape = "";
+  if (allPresent) {
+    dataShape = `<polygon points="${polyPts(pctVals)}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  } else {
+    const segs = [];
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N;
+      if (pctVals[i] != null && pctVals[j] != null) {
+        const [x1, y1] = pt(i, pctVals[i]);
+        const [x2, y2] = pt(j, pctVals[j]);
+        segs.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="2.2"/>`);
+      }
+    }
+    dataShape = segs.join("");
+  }
+
+  const dots = pctVals.map((pv, i) => {
+    if (pv == null) return "";
+    const ax = JAGGED_10_AXES[i];
+    const rv = (ax.bench && r.benchmarks) ? r.benchmarks[ax.bench] : null;
+    const [dx, dy] = pt(i, pv);
+    const tip = `${ax.label}: ${pv.toFixed(1)}th pct${rv != null ? ` (raw ${Number(rv).toFixed(1)})` : " (IQ-orthogonal style)"}`;
+    return `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.4" fill="${c}" stroke="var(--surface)" stroke-width="1.2" data-tip="${tip}"/>`;
+  }).join("");
+
+  let jagLine = "IQ-Orthogonal v2 Percentile (1-99)";
+  if (presentVals.length >= 2) {
+    const meanP = presentVals.reduce((a, b) => a + b, 0) / presentVals.length;
+    const sd = Math.sqrt(presentVals.reduce((a, b) => a + (b - meanP) ** 2, 0) / presentVals.length);
+    const rng = Math.max(...presentVals) - Math.min(...presentVals);
+    jagLine += ` · Jaggedness SD ${sd.toFixed(1)} (${rng.toFixed(0)}-pt spread)`;
+  }
+
+  return `<div class="radar-wrap"><svg viewBox="0 0 340 296" width="340" height="296" role="img" aria-label="10-axis jagged percentile radar for ${r.model}">${rings}${medPoly}${axesSvg}${dataShape}${dots}</svg></div>
+    <div class="note" style="text-align:center;margin-top:-6px">${jagLine} · Dashed: median${allPresent ? "" : " · Missing left open"}</div>`;
+}
+
+function drawRadarBlock(r) {
+  const isJagged = state.radarMode === "10jagged";
+  return `<div id="drawerRadarBox">
+    <div class="radar-toggle-row">
+      <div class="radar-toggle" role="tablist" aria-label="Radar mode">
+        <button type="button" class="radar-toggle-btn${!isJagged ? " active" : ""}" data-rmode="6spoke" aria-selected="${!isJagged}">6-Spoke OVR</button>
+        <button type="button" class="radar-toggle-btn${isJagged ? " active" : ""}" data-rmode="10jagged" aria-selected="${isJagged}">10-Axis Jagged (%)</button>
+      </div>
+    </div>
+    ${isJagged ? drawJagged10RadarSvg(r) : drawRadarSvg(r)}
+  </div>`;
+}
+
 /* ---- MODEL PROFILE DRAWER (Visible Radar SVG + Dashed Median Polygon + Null-Safe Areas) ---- */
 function drawRadarSvg(r) {
   const cx = 148, cy = 136, R = 80;
@@ -2061,7 +2171,7 @@ function openProfile(modelName, returnEl, pushHash = true, navDir = 0) {
     ${customNote}
     ${fullCovDriftNote}
     ${tooFewNote}
-    ${drawRadarSvg(r)}
+    ${drawRadarBlock(r)}
     <div><h3 style="font-size:14px;margin-bottom:8px">6-Area Breakdown</h3>${bars}</div>
     ${guardLine}
     ${trailerDrawerHtml}
@@ -2080,6 +2190,22 @@ function openProfile(modelName, returnEl, pushHash = true, navDir = 0) {
   $("#closeDrawer").onclick = () => closeProfile(returnEl);
   if ($("#drawerPrev")) $("#drawerPrev").onclick = () => navigateProfile(-1);
   if ($("#drawerNext")) $("#drawerNext").onclick = () => navigateProfile(1);
+  const bindRadarToggle = () => {
+    $$("#drawerRadarBox .radar-toggle-btn").forEach(btn => {
+      btn.onclick = () => {
+        const mode = btn.dataset.rmode;
+        if (mode && mode !== state.radarMode) {
+          state.radarMode = mode;
+          const box = $("#drawerRadarBox");
+          if (box) {
+            box.outerHTML = drawRadarBlock(r);
+            bindRadarToggle();
+          }
+        }
+      };
+    });
+  };
+  bindRadarToggle();
 }
 
 function closeProfile(returnEl, pushHash = true) {
