@@ -1,0 +1,29 @@
+{
+  "name": "GPT-6.2 Sol",
+  "slug": "gpt_6_2_sol",
+  "lab": "OpenAI",
+  "provider": "codex",
+  "model_id": "gpt-6.2-sol",
+  "effort": "high",
+  "is_canary": false,
+  "modes": {
+    "1v1": {
+      "sandbox_valid": true,
+      "retries": 1,
+      "verified_model_id": "gpt-6.2-sol",
+      "code_bytes": 17665,
+      "path": "controllers/gpt_6_2_sol_1v1.py",
+      "error": null,
+      "elapsed_s": 446.6
+    },
+    "5v5": {
+      "sandbox_valid": true,
+      "retries": 1,
+      "verified_model_id": "gpt-6.2-sol",
+      "code_bytes": 22715,
+      "path": "controllers/gpt_6_2_sol_5v5.py",
+      "error": null,
+      "elapsed_s": 536.4
+    }
+  }
+}

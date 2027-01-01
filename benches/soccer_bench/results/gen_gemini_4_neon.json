@@ -1,0 +1,27 @@
+{
+  "name": "Gemini 4 Neon",
+  "slug": "gemini_4_neon",
+  "lab": "Google",
+  "provider": "agy",
+  "model_id": "gemini-4-neon",
+  "effort": "high",
+  "is_canary": false,
+  "modes": {
+    "1v1": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "gemini-4-neon",
+      "code_bytes": 36766,
+      "path": "controllers/gemini_4_neon_1v1.py",
+      "cached": true
+    },
+    "5v5": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "gemini-4-neon",
+      "code_bytes": 48628,
+      "path": "controllers/gemini_4_neon_5v5.py",
+      "cached": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "assets": [
+    {
+      "path": "assets/tesla_optimus_soccer.mp4",
+      "source_url": "https://x.com/Tesla/status/2138675713834365309",
+      "source_account": "@Tesla",
+      "description": "Tesla Optimus Gen 3 autonomous 1v1 soccer demo clip (used for 0.0s-2.0s real-footage opener with wireframe tracking overlay).",
+      "downloaded_utc": "2026-12-31T20:56:00Z",
+      "synthetic_ai_broll": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Grok 4.7",
+  "slug": "grok_4_7",
+  "lab": "xAI",
+  "provider": "openrouter",
+  "model_id": "x-ai/grok-4.7",
+  "effort": "low",
+  "is_canary": false,
+  "modes": {
+    "5v5": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "x-ai/grok-4.7",
+      "code_bytes": 10288,
+      "path": "controllers/grok_4_7_5v5.py",
+      "error": null,
+      "elapsed_s": 106.9
+    },
+    "1v1": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "x-ai/grok-4.7",
+      "code_bytes": 9281,
+      "path": "controllers/grok_4_7_1v1.py",
+      "error": null
+    }
+  }
+}

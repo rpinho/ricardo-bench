@@ -1,0 +1,29 @@
+{
+  "name": "GPT-6.3 Astra",
+  "slug": "gpt_6_3_astra",
+  "lab": "OpenAI",
+  "provider": "codex",
+  "model_id": "gpt-6.3-astra",
+  "effort": "high",
+  "is_canary": false,
+  "modes": {
+    "1v1": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "gpt-6.3-astra",
+      "code_bytes": 24014,
+      "path": "controllers/gpt_6_3_astra_1v1.py",
+      "error": null,
+      "elapsed_s": 289.9
+    },
+    "5v5": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "gpt-6.3-astra",
+      "code_bytes": 29308,
+      "path": "controllers/gpt_6_3_astra_5v5.py",
+      "error": null,
+      "elapsed_s": 310.3
+    }
+  }
+}

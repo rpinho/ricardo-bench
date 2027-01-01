@@ -1,0 +1,27 @@
+{
+  "name": "Gemini 4 Hydrogen",
+  "slug": "gemini_4_hydrogen",
+  "lab": "Google",
+  "provider": "agy",
+  "model_id": "gemini-4-hydrogen",
+  "effort": "medium",
+  "is_canary": true,
+  "modes": {
+    "1v1": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "gemini-4-hydrogen",
+      "code_bytes": 19602,
+      "path": "controllers/gemini_4_hydrogen_1v1.py",
+      "cached": true
+    },
+    "5v5": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "gemini-4-hydrogen",
+      "code_bytes": 19927,
+      "path": "controllers/gemini_4_hydrogen_5v5.py",
+      "cached": true
+    }
+  }
+}

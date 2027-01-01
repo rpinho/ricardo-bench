@@ -1,0 +1,29 @@
+{
+  "name": "Claude Opus 5.6",
+  "slug": "claude_opus_5_6",
+  "lab": "Anthropic",
+  "provider": "claude",
+  "model_id": "claude-opus-5-6",
+  "effort": "high",
+  "is_canary": false,
+  "modes": {
+    "1v1": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "claude-opus-5-6",
+      "code_bytes": 13848,
+      "path": "controllers/claude_opus_5_6_1v1.py",
+      "error": null,
+      "elapsed_s": 129.4
+    },
+    "5v5": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "claude-opus-5-6",
+      "code_bytes": 20021,
+      "path": "controllers/claude_opus_5_6_5v5.py",
+      "error": null,
+      "elapsed_s": 138.1
+    }
+  }
+}

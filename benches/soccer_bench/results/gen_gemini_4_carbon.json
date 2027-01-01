@@ -1,0 +1,29 @@
+{
+  "name": "Gemini 4 Carbon",
+  "slug": "gemini_4_carbon",
+  "lab": "Google",
+  "provider": "agy",
+  "model_id": "gemini-4-carbon",
+  "effort": "high",
+  "is_canary": false,
+  "modes": {
+    "1v1": {
+      "sandbox_valid": true,
+      "retries": 1,
+      "verified_model_id": "gemini-4-carbon",
+      "code_bytes": 43488,
+      "path": "controllers/gemini_4_carbon_1v1.py",
+      "error": null,
+      "elapsed_s": 692.8
+    },
+    "5v5": {
+      "sandbox_valid": true,
+      "retries": 1,
+      "verified_model_id": "gemini-4-carbon",
+      "code_bytes": 40094,
+      "path": "controllers/gemini_4_carbon_5v5.py",
+      "error": null,
+      "elapsed_s": 709.9
+    }
+  }
+}

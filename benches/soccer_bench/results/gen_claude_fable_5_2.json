@@ -1,0 +1,29 @@
+{
+  "name": "Claude Fable 5.2",
+  "slug": "claude_fable_5_2",
+  "lab": "Anthropic",
+  "provider": "claude",
+  "model_id": "claude-fable-5-2",
+  "effort": "high",
+  "is_canary": false,
+  "modes": {
+    "1v1": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "claude-fable-5-2",
+      "code_bytes": 9038,
+      "path": "controllers/claude_fable_5_2_1v1.py",
+      "error": null,
+      "elapsed_s": 99.6
+    },
+    "5v5": {
+      "sandbox_valid": true,
+      "retries": 0,
+      "verified_model_id": "claude-fable-5-2",
+      "code_bytes": 16252,
+      "path": "controllers/claude_fable_5_2_5v5.py",
+      "error": null,
+      "elapsed_s": 156.0
+    }
+  }
+}

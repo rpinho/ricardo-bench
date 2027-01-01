@@ -1,0 +1,13 @@
+[project]
+name = "soccer-bench"
+version = "1.0.0"
+description = "Deterministic 3D physics AI soccer arena & tournament engine (1v1 & 5v5)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=10.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
